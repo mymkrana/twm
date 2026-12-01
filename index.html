@@ -49,8 +49,8 @@
       </p>
       <div class="hero-meta">
         <span><strong>6 Travellers</strong></span>
-        <span><strong>Maruti Ertiga</strong> • ₹3,500/day*</span>
-        <span>Target: <strong>₹8,000–₹12,000</strong> / person</span>
+        <span><strong>Maruti Ertiga</strong> • ₹3,500/day (All Inclusive)</span>
+        <span>Target: <strong>₹5,000–₹6,000</strong> / person</span>
         <span>Priority: <strong>Snowfall &amp; Views</strong></span>
       </div>
     </div>
@@ -188,7 +188,7 @@
       <div class="container">
         <div class="sec-head">
           <h2>6-Person Budget Calculator</h2>
-          <p>Pre-filled with our Maruti Ertiga (₹3,500/day) and indicative train fare (₹385/direction). Edit hotel, food, activities, and fuel/tolls to estimate per-person cost.</p>
+          <p>Pre-filled for our <strong>₹5,000–₹6,000 per person</strong> target — Maruti Ertiga ₹3,500/day (fuel, tolls &amp; parking included), train ₹385/direction, and ₹8,000 total hotel.</p>
         </div>
 
         <div class="budget-wrap">
@@ -202,34 +202,24 @@
               <input type="number" id="calc-days" value="3" min="1" max="10" />
             </div>
             <div class="field">
-              <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>Indicative</span></label>
+              <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>Fuel &amp; Parking Incl.</span></label>
               <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
             </div>
             <div class="field">
-              <label for="calc-train-fare">Train Fare (₹/person/way) <span>Supplied</span></label>
+              <label for="calc-train-fare">Train Fare (₹/person/way) <span>Round Trip ×2</span></label>
               <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
             </div>
             <div class="field">
-              <label for="calc-hotel">Total Hotel (2 Nights) <span>Estimated</span></label>
-              <input type="number" id="calc-hotel" value="14000" min="0" step="500" />
+              <label for="calc-hotel">Total Hotel (2 Nights) <span>Group Total</span></label>
+              <input type="number" id="calc-hotel" value="8000" min="0" step="500" />
             </div>
             <div class="field">
-              <label for="calc-food">Food (₹/person/day) <span>Estimated</span></label>
-              <input type="number" id="calc-food" value="800" min="0" step="50" />
-            </div>
-            <div class="field">
-              <label for="calc-activities">Activities &amp; Local Transfers (₹/person) <span>Estimated</span></label>
-              <input type="number" id="calc-activities" value="2500" min="0" step="100" />
-            </div>
-            <div class="field">
-              <label for="calc-fuel-tolls">Fuel, Tolls, Parking &amp; Driver (Total) <span>Unconfirmed</span></label>
-              <input type="number" id="calc-fuel-tolls" value="6500" min="0" step="250" />
+              <label for="calc-food">Food (₹/person/day) <span>Editable</span></label>
+              <input type="number" id="calc-food" value="500" min="0" step="50" />
             </div>
             <div class="field full">
-              <label class="check-line">
-                <input type="checkbox" id="calc-fuel-included" />
-                <span>Fuel, tolls, parking &amp; driver allowance are confirmed included in the ₹3,500/day car quote (check only after written confirmation).</span>
-              </label>
+              <label for="calc-activities">Optional Activities / Snow Transfers (₹/person) <span>Leave 0 if none</span></label>
+              <input type="number" id="calc-activities" value="0" min="0" step="100" placeholder="0" />
             </div>
           </div>
 
@@ -241,17 +231,16 @@
             </div>
 
             <ul class="summary-rows">
-              <li><span>Car Rental (Maruti Ertiga)</span><strong id="out-car">₹0</strong></li>
+              <li><span>Maruti Ertiga (All Inclusive)</span><strong id="out-car">₹0</strong></li>
               <li><span>Train Fare (Round Trip)</span><strong id="out-train">₹0</strong></li>
-              <li><span>Accommodation (Est.)</span><strong id="out-hotel">₹0</strong></li>
-              <li><span>Food (Est.)</span><strong id="out-food">₹0</strong></li>
-              <li><span>Activities &amp; Transfers (Est.)</span><strong id="out-activities">₹0</strong></li>
-              <li><span>Fuel, Tolls &amp; Driver</span><strong id="out-fuel">₹0</strong></li>
+              <li><span>Hotel Stay (2 Nights)</span><strong id="out-hotel">₹0</strong></li>
+              <li><span>Food</span><strong id="out-food">₹0</strong></li>
+              <li><span>Optional Activities / Transfers</span><strong id="out-activities">₹0</strong></li>
               <li class="total"><span>Total Group Cost</span><strong id="out-total-group">₹0</strong></li>
             </ul>
 
             <p class="summary-disclaimer">
-              *All totals are estimates, not confirmed prices. Do not assume ₹3,500/day includes fuel, driver allowance, tolls, parking, or Tangmarg 4×4 / snow-chain transfers.
+              Car rate (₹3,500/day) includes fuel, tolls, parking &amp; driver as per your quote. Note: Optional Gondola tickets or local 4×4 snow transfers (if snowfall occurs beyond Tangmarg) can be added in Optional Activities above.
             </p>
           </aside>
         </div>

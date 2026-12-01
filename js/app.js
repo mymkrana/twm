@@ -310,31 +310,26 @@
 
   // ==================== 3. BUDGET CALCULATOR ====================
   function updateBudget() {
-    const val = (id, fb) => {
-      const v = parseFloat(document.getElementById(id)?.value);
-      return Number.isFinite(v) && v >= 0 ? v : fb;
+    const val = (id, minVal = 0) => {
+      const raw = document.getElementById(id)?.value;
+      if (raw === "" || raw === undefined || raw === null) return minVal;
+      const v = parseFloat(raw);
+      return Number.isFinite(v) && v >= minVal ? v : minVal;
     };
 
-    const travellers = Math.max(1, Math.round(val("calc-travellers", 6)));
-    const days = Math.max(1, val("calc-days", 3));
-    const carRate = val("calc-car-rate", 3500);
-    const trainOneWay = val("calc-train-fare", 385);
-    const hotel = val("calc-hotel", 14000);
-    const foodPerDay = val("calc-food", 800);
-    const activitiesPerPerson = val("calc-activities", 2500);
-    const fuelIncluded = Boolean(document.getElementById("calc-fuel-included")?.checked);
-    const fuelInput = document.getElementById("calc-fuel-tolls");
-    if (fuelInput) {
-      fuelInput.disabled = fuelIncluded;
-      fuelInput.style.opacity = fuelIncluded ? "0.45" : "1";
-    }
-    const fuel = fuelIncluded ? 0 : val("calc-fuel-tolls", 6500);
+    const travellers = Math.max(1, Math.round(val("calc-travellers", 1)));
+    const days = Math.max(1, val("calc-days", 1));
+    const carRate = val("calc-car-rate", 0);
+    const trainOneWay = val("calc-train-fare", 0);
+    const hotel = val("calc-hotel", 0);
+    const foodPerDay = val("calc-food", 0);
+    const activitiesPerPerson = val("calc-activities", 0);
 
     const totalCar = carRate * days;
     const totalTrain = trainOneWay * 2 * travellers;
     const totalFood = foodPerDay * days * travellers;
     const totalActivities = activitiesPerPerson * travellers;
-    const totalGroup = totalCar + totalTrain + hotel + totalFood + totalActivities + fuel;
+    const totalGroup = totalCar + totalTrain + hotel + totalFood + totalActivities;
     const perPerson = totalGroup / travellers;
 
     latestBudget = { perPerson, total: totalGroup, travellers };
@@ -349,18 +344,15 @@
     set("out-hotel", formatINR(hotel));
     set("out-food", formatINR(totalFood));
     set("out-activities", formatINR(totalActivities));
-    set("out-fuel", fuelIncluded ? "₹0 (Included)" : formatINR(fuel));
     set("out-total-group", formatINR(totalGroup));
     set("out-per-person", formatINR(perPerson));
 
     const status = document.getElementById("budget-status-pill");
     if (status) {
-      if (perPerson <= 12000 && perPerson >= 8000) {
-        status.textContent = `Within ₹8k–₹12k target (${travellers} travellers • ${days} days)`;
-      } else if (perPerson < 8000) {
-        status.textContent = `Under ₹8k target (${travellers} travellers • ${days} days)`;
+      if (perPerson <= 6000) {
+        status.textContent = `Within ₹5k–₹6k target ✓ (${travellers} travellers • ${days} days)`;
       } else {
-        status.textContent = `Above ₹12k target — adjust hotel/activities`;
+        status.textContent = `Above ₹6k target — adjust food/hotel/activities`;
       }
     }
 
@@ -384,7 +376,7 @@
       `Travel With Manish — Jammu & Kashmir Plan (25–27 Dec 2026)`,
       `Plan: ${plan.number} — ${plan.title}`,
       `Approx. Distance: ${plan.distance} | Stays: ${plan.stays}`,
-      `Car: Maruti Ertiga (₹3,500/day base quote — confirm fuel/tolls/driver/snow transfers)`,
+      `Car: Maruti Ertiga (₹3,500/day — fuel, tolls & parking included)`,
       `Est. Budget: ~${formatINR(latestBudget.perPerson)}/person (~${formatINR(latestBudget.total)} total for ${latestBudget.travellers})`,
       `Train: 24 Dec 10:10 PM Delhi → 25 Dec 7:30 AM Jammu Tawi | Return FIXED 27 Dec 6:15 PM Jammu Tawi → 28 Dec 3:50 AM Delhi`,
       `Route Map: ${plan.googleMapsUrl}`
@@ -402,9 +394,7 @@
       "calc-train-fare",
       "calc-hotel",
       "calc-food",
-      "calc-activities",
-      "calc-fuel-tolls",
-      "calc-fuel-included"
+      "calc-activities"
     ].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
