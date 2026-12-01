@@ -3,368 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel With Manish — Jammu &amp; Kashmir Winter Trip Planner (25–27 Dec 2026)</title>
-  <meta name="description" content="Compare 3 Jammu &amp; Kashmir winter travel itineraries starting from Jammu Tawi Railway Station (25–27 Dec 2026): Patnitop-Nathatop-Sanasar, Srinagar-Gulmarg (Recommended), and Srinagar-Pahalgam. Includes real road route maps and a 6-person Maruti Ertiga budget calculator." />
+  <title>Travel With Manish — Jammu &amp; Kashmir Winter Plan (25–27 Dec 2026)</title>
+  <meta name="description" content="Compare 3 Jammu &amp; Kashmir winter itineraries starting from Jammu Tawi Railway Station (25–27 Dec 2026) for 6 travellers in a Maruti Ertiga." />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Travel With Manish — Choose Your Jammu &amp; Kashmir Winter Travel Plan" />
-  <meta property="og:description" content="3 curated winter itineraries from Jammu Tawi for 6 travellers in a private Maruti Ertiga (₹3,500/day). Interactive road maps, comparison table &amp; live budget calculator." />
+  <meta property="og:title" content="Travel With Manish — Jammu &amp; Kashmir Winter Plan" />
+  <meta property="og:description" content="3 curated winter itineraries from Jammu Tawi: Patnitop, Gulmarg (Recommended), and Pahalgam. Interactive road maps &amp; 6-person budget calculator." />
   <meta property="og:image" content="assets/images/hero-kashmir.jpg" />
-  <meta property="og:type" content="website" />
 
-  <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/manish-avatar.png" />
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Leaflet Interactive Map CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-
-  <!-- Custom Styles -->
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- ==================== STICKY NAVBAR ==================== -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" aria-label="Travel With Manish Home">
-        <img src="assets/images/manish-avatar.png" alt="Manish — Host of Travel With Manish" class="brand-avatar" width="42" height="42" />
-        <div class="brand-text">
-          <span class="brand-name">Travel With Manish</span>
-          <span class="brand-sub">Delhi → Kashmir • Dec 2026</span>
-        </div>
+  <!-- Minimal Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="36" height="36" />
+        <span class="brand-title">Travel With Manish</span>
       </a>
-
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#plans">3 Travel Plans</a></li>
-          <li><a href="#itineraries">Day-Wise Schedule</a></li>
-          <li><a href="#maps">Route Maps</a></li>
-          <li><a href="#compare">Compare</a></li>
-          <li><a href="#budget">Budget Calculator</a></li>
-          <li><a href="#tips">Winter Safety</a></li>
-        </ul>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#plans">3 Plans</a>
+        <a href="#compare">Compare</a>
+        <a href="#budget">Budget</a>
+        <a href="#tips">Winter Tips</a>
+        <a href="#choose" class="nav-cta">Share Plan</a>
       </nav>
-
-      <a href="#itineraries" class="nav-train-pill" title="Fixed return train timing">
-        <span class="dot" aria-hidden="true"></span>
-        Fixed Return: 27 Dec • 6:15 PM
-      </a>
-
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-links">
-        Menu ☰
-      </button>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
+  <!-- Clean Editorial Hero -->
   <section class="hero" id="top">
-    <img src="assets/images/hero-kashmir.jpg" alt="Snow-covered Himalayan mountains and pine valleys of Kashmir in December winter" class="hero-bg" width="1600" height="900" />
-    <div class="hero-overlay" aria-hidden="true"></div>
+    <img src="assets/images/hero-kashmir.jpg" alt="Snow-covered Himalayan peaks of Kashmir in December winter" class="hero-img" width="1600" height="900" />
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-    <div class="container hero-content">
-      <div class="hero-grid">
-        <div>
-          <div class="hero-eyebrow">
-            <span>❄️</span> Delhi to Jammu &amp; Kashmir Group Trip • 25–27 December 2026
-          </div>
-          <h1>Three Winter Routes from <span>Jammu Tawi</span> — Planned for Snow, Views &amp; Peace of Mind</h1>
-          <p class="hero-lead">
-            Compare Patnitop, Gulmarg, and Pahalgam side by side for our 6-member group travelling in a private Maruti Ertiga (₹3,500/day base estimate), built around our fixed 27 December 6:15 PM return train.
-          </p>
-          <div class="hero-actions">
-            <a href="#plans" class="btn btn-gold">Explore 3 Travel Plans ↓</a>
-            <a href="#budget" class="btn btn-ghost-light">Calculate Per-Person Budget</a>
-            <a href="#maps" class="btn btn-ghost-light">Interactive Road Maps</a>
-          </div>
-        </div>
-
-        <!-- Host & Group Trip Snapshot Card -->
-        <aside class="hero-host-card" aria-label="Trip overview and host details">
-          <div class="host-header">
-            <img src="assets/images/manish-avatar.png" alt="Manish Rana — Trip Organizer" class="host-photo" width="68" height="68" />
-            <div class="host-meta">
-              <h2>Curated by Manish</h2>
-              <p>Travel With Manish • Delhi ↔ Jammu &amp; Kashmir Group Planner</p>
-            </div>
-          </div>
-
-          <div class="trip-facts-grid">
-            <div class="trip-fact">
-              <span class="trip-fact-label">Group Size</span>
-              <span class="trip-fact-val">6 Travellers</span>
-            </div>
-            <div class="trip-fact">
-              <span class="trip-fact-label">Private Vehicle</span>
-              <span class="trip-fact-val">Maruti Ertiga (₹3,500/day*)</span>
-            </div>
-            <div class="trip-fact">
-              <span class="trip-fact-label">Target Budget</span>
-              <span class="trip-fact-val">₹8,000–₹12,000 / person</span>
-            </div>
-            <div class="trip-fact">
-              <span class="trip-fact-label">Main Priority</span>
-              <span class="trip-fact-val">Snowfall &amp; Photography</span>
-            </div>
-            <div class="trip-fact highlight-fact">
-              <span class="trip-fact-label">⚠ Fixed Return Train Departure</span>
-              <span class="trip-fact-val">27 Dec 2026 • 6:15 PM from Jammu Tawi (Delhi: 28 Dec, 3:50 AM)</span>
-            </div>
-          </div>
-        </aside>
-      </div>
-
-      <!-- Complete Delhi ↔ Jammu Rail Overview Strip -->
-      <div class="rail-strip" aria-label="Delhi to Jammu Tawi rail schedule">
-        <div class="rail-step">
-          <div class="rail-date">24 Dec • 10:10 PM</div>
-          <div class="rail-title">Train from Delhi</div>
-          <div class="rail-sub">Overnight rail journey (₹385/person indicative one-way)</div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-date">25 Dec • 7:30 AM</div>
-          <div class="rail-title">Arrive Jammu Tawi</div>
-          <div class="rail-sub">Board private Maruti Ertiga around 8:00 AM</div>
-        </div>
-        <div class="rail-step fixed-step">
-          <div class="rail-date">27 Dec • 6:15 PM (FIXED)</div>
-          <div class="rail-title">Return Train Departure</div>
-          <div class="rail-sub">Reach Jammu Tawi well in advance with winter buffer</div>
-        </div>
-        <div class="rail-step">
-          <div class="rail-date">28 Dec • 3:50 AM</div>
-          <div class="rail-title">Delhi Arrival</div>
-          <div class="rail-sub">Complete round-trip return to Delhi</div>
-        </div>
+    <div class="container hero-inner">
+      <div class="hero-kicker">Delhi → Jammu &amp; Kashmir • 24–28 December 2026</div>
+      <h1>Choose Your Perfect Jammu &amp; Kashmir Travel Plan</h1>
+      <p class="hero-sub">
+        Three carefully planned itineraries starting from Jammu Tawi, designed around our time, budget and winter travel preferences.
+      </p>
+      <div class="hero-meta">
+        <span><strong>6 Travellers</strong></span>
+        <span><strong>Maruti Ertiga</strong> • ₹3,500/day*</span>
+        <span>Target: <strong>₹8,000–₹12,000</strong> / person</span>
+        <span>Priority: <strong>Snowfall &amp; Views</strong></span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FIXED TRAIN BUFFER ALERT ==================== -->
-  <div class="fixed-alert-bar" role="alert">
-    <div class="container fixed-alert-inner">
-      <div>
-        <strong>Important Return Train Notice:</strong> Our return train departs <strong>Jammu Tawi at 6:15 PM on 27 December 2026 (Fixed)</strong>. December winter conditions on NH-44 can cause unpredictable delays — every Srinagar itinerary requires a very early morning start and substantial time buffer.
+  <!-- Fixed Delhi ↔ Jammu Train Schedule (from user's timetable) -->
+  <section class="schedule-strip" aria-label="Train travel schedule">
+    <div class="container schedule-grid">
+      <div class="sched-item">
+        <div class="sched-time">24 Dec • 10:10 PM</div>
+        <div class="sched-title">Train from Delhi</div>
+        <div class="sched-note">Sleeper class (₹385/person indicative)</div>
       </div>
-      <a href="#tips" class="btn btn-outline btn-sm" style="white-space:nowrap;">Read Winter Safety Rules →</a>
+      <div class="sched-item">
+        <div class="sched-time">25 Dec • 7:30 AM</div>
+        <div class="sched-title">Arrive Jammu Tawi</div>
+        <div class="sched-note">Car departure around 8:00 AM</div>
+      </div>
+      <div class="sched-item is-fixed">
+        <div class="sched-time">27 Dec • 6:15 PM (Fixed)</div>
+        <div class="sched-title">Return Train to Delhi</div>
+        <div class="sched-note">Reach Jammu Tawi with winter buffer</div>
+      </div>
+      <div class="sched-item">
+        <div class="sched-time">28 Dec • 3:50 AM</div>
+        <div class="sched-title">Delhi Arrival</div>
+        <div class="sched-note">Verify waitlist/confirmation before travel</div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ==================== SECTION 1: THREE TRAVEL PLAN CARDS ==================== -->
   <main>
+    <!-- ==================== 3 OPTION TABS + UNIFIED VIEW ==================== -->
     <section class="section" id="plans">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Jammu Tawi Starting Point • 25–27 Dec 2026</span>
-          <h2 class="section-title">Choose Your Perfect Jammu &amp; Kashmir Travel Plan</h2>
-          <p class="section-subtitle">
-            Three carefully planned itineraries starting from Jammu Tawi, designed around your time, budget and winter travel preferences.
-          </p>
+        <div class="sec-head">
+          <h2>Select an Option to View Itinerary &amp; Route</h2>
+          <p>Click any of the three plans below to inspect its complete day-by-day schedule, real highway route map, and December notes.</p>
         </div>
 
-        <!-- Dynamic 3 Cards Container -->
-        <div class="plans-grid" id="plans-grid"></div>
+        <!-- 3 Clean Clickable Option Tabs -->
+        <div class="option-tabs" role="tablist" aria-label="Jammu and Kashmir travel options" id="option-tabs"></div>
 
-        <!-- Recommended Plan Spotlight -->
-        <div class="spotlight-box" aria-label="Recommended travel plan highlight">
-          <div>
-            <span class="badge-pill badge-gold">★ RECOMMENDED PLAN • OPTION 02</span>
-            <h3>Why Srinagar &amp; Gulmarg Is Our Top Pick for December</h3>
-            <p>
-              Because our group's primary goal is experiencing snow, mountain scenery, and winter photography, <strong>Option 2 (Srinagar + Gulmarg)</strong> dedicates a full day to Gulmarg's high-altitude meadows and optional Gondola while keeping overnight stays consolidated in Srinagar. <em>Note: Snowfall, Gondola operations, and Tangmarg 4×4 access remain subject to live December weather.</em>
-            </p>
-          </div>
-          <div>
-            <a href="#itineraries" class="btn btn-gold" onclick="document.querySelector('[data-plan=option2].js-itinerary-tab')?.click()">
-              Inspect Option 2 Schedule ↓
-            </a>
-          </div>
-        </div>
+        <!-- Active Plan Unified Panel (Photo + Stats + Day-wise Itinerary + Real Road Map + Notes) -->
+        <div class="plan-stage" id="plan-stage" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 2: DETAILED DAY-WISE ITINERARIES ==================== -->
-    <section class="section section-alt" id="itineraries">
+    <!-- ==================== CLEAN COMPARISON TABLE ==================== -->
+    <section class="section section-soft" id="compare">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Day-By-Day Breakdown</span>
-          <h2 class="section-title">Detailed Day-Wise Itinerary Explorer</h2>
-          <p class="section-subtitle">
-            Switch between all three options to review exact routes, indicative timings, and December travel advisories. All non-train timings are approximate and editable below.
-          </p>
+        <div class="sec-head">
+          <h2>Side-by-Side Comparison</h2>
+          <p>Compare snow priority, road intensity, approximate driving distance, and overnight stays at a glance.</p>
         </div>
 
-        <div class="tabs-bar" role="tablist" aria-label="Select itinerary option">
-          <button type="button" class="tab-btn js-itinerary-tab" role="tab" aria-selected="false" data-plan="option1">
-            Option 1: Patnitop, Nathatop &amp; Sanasar
-          </button>
-          <button type="button" class="tab-btn recommended-tab active js-itinerary-tab" role="tab" aria-selected="true" data-plan="option2">
-            ★ Option 2: Srinagar &amp; Gulmarg (Recommended)
-          </button>
-          <button type="button" class="tab-btn js-itinerary-tab" role="tab" aria-selected="false" data-plan="option3">
-            Option 3: Srinagar &amp; Pahalgam
-          </button>
-        </div>
-
-        <div class="itinerary-toolbar">
-          <div class="toolbar-info">
-            <strong>Indicative Schedule:</strong> All road timings are approximate and subject to winter highway conditions. Train timings (<strong>25 Dec 7:30 AM</strong> &amp; <strong>27 Dec 6:15 PM</strong>) are fixed.
-          </div>
-          <div class="toolbar-controls">
-            <button type="button" class="btn btn-outline btn-sm" id="toggle-edit-timings">Customize Indicative Timings</button>
-            <button type="button" class="btn btn-outline btn-sm" id="reset-timings">Reset Defaults</button>
-          </div>
-        </div>
-
-        <div class="itinerary-panel" id="itinerary-panel" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 3: INTERACTIVE ROUTE MAPS ==================== -->
-    <section class="section" id="maps">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Actual Road Routing • Not Straight Lines</span>
-          <h2 class="section-title">Interactive Route Maps from Jammu Tawi</h2>
-          <p class="section-subtitle">
-            Explore real highway road routes, stop order, and approximate leg distances for each itinerary, or launch turn-by-turn directions directly in Google Maps.
-          </p>
-        </div>
-
-        <div class="tabs-bar" role="tablist" aria-label="Select route map">
-          <button type="button" class="tab-btn js-map-tab" role="tab" aria-selected="false" data-plan="option1">
-            Map 1: Jammu → Patnitop → Nathatop → Sanasar
-          </button>
-          <button type="button" class="tab-btn recommended-tab active js-map-tab" role="tab" aria-selected="true" data-plan="option2">
-            ★ Map 2: Jammu → Srinagar → Gulmarg
-          </button>
-          <button type="button" class="tab-btn js-map-tab" role="tab" aria-selected="false" data-plan="option3">
-            Map 3: Jammu → Srinagar → Pahalgam
-          </button>
-        </div>
-
-        <div class="map-layout">
-          <div class="map-frame-card">
-            <div id="route-map" role="region" aria-label="Interactive road route map"></div>
-            <div class="map-footer-bar">
-              <span><strong>Red Marker (S):</strong> Jammu Tawi Railway Station (Start &amp; Fixed Return) • <strong>Numbered Pins:</strong> Stops in travel order</span>
-              <span>Click any pin for stop details</span>
-            </div>
-          </div>
-
-          <aside class="route-sidebar" id="route-sidebar" aria-live="polite"></aside>
-        </div>
-
-        <!-- Separate Google Maps Direct Links for all 3 Itineraries -->
-        <div class="gmaps-all-links" aria-label="Direct Google Maps links for all three itineraries">
-          <a class="gmaps-link-card" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/Jammu+Tawi+Railway+Station,+Jammu/Patnitop,+Jammu+and+Kashmir/Nathatop,+Jammu+and+Kashmir/Sanasar+Lake,+Jammu+and+Kashmir/Patnitop,+Jammu+and+Kashmir/Jammu+Tawi+Railway+Station,+Jammu">
-            <div>
-              <strong>Option 1 in Google Maps</strong>
-              <span>Jammu Tawi → Patnitop → Nathatop → Sanasar</span>
-            </div>
-            <span class="badge-pill badge-teal">Open ↗</span>
-          </a>
-          <a class="gmaps-link-card" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/Jammu+Tawi+Railway+Station,+Jammu/Dal+Lake,+Srinagar/Gulmarg,+Jammu+and+Kashmir/Srinagar,+Jammu+and+Kashmir/Jammu+Tawi+Railway+Station,+Jammu">
-            <div>
-              <strong>Option 2 in Google Maps ★</strong>
-              <span>Jammu Tawi → Srinagar → Gulmarg → Jammu</span>
-            </div>
-            <span class="badge-pill badge-gold">Open ↗</span>
-          </a>
-          <a class="gmaps-link-card" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/dir/Jammu+Tawi+Railway+Station,+Jammu/Dal+Lake,+Srinagar/Pahalgam,+Jammu+and+Kashmir/Betaab+Valley,+Jammu+and+Kashmir/Aru+Valley,+Jammu+and+Kashmir/Srinagar,+Jammu+and+Kashmir/Jammu+Tawi+Railway+Station,+Jammu">
-            <div>
-              <strong>Option 3 in Google Maps</strong>
-              <span>Jammu Tawi → Srinagar → Pahalgam &amp; Valleys</span>
-            </div>
-            <span class="badge-pill badge-teal">Open ↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 4: TRAVEL COMPARISON TABLE ==================== -->
-    <section class="section section-alt" id="compare">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Side-By-Side Decision Matrix</span>
-          <h2 class="section-title">Compare All Three Travel Plans</h2>
-          <p class="section-subtitle">
-            Quickly weigh snow priority, approximate driving distances, road intensity, and overnight stays before locking in our group itinerary.
-          </p>
-        </div>
-
-        <div class="table-wrap">
-          <table class="compare-table">
+        <div class="table-box">
+          <table class="cmp-table">
             <thead>
               <tr>
-                <th class="attr-col">Attribute</th>
-                <th data-compare-col="1">
+                <th>Attribute</th>
+                <th>
                   Option 1: Patnitop Circuit
-                  <div class="table-badge-row">
-                    <span class="badge-pill badge-teal">Less Road Travel</span>
-                    <span class="badge-pill badge-slate">Best for Nature</span>
+                  <div>
+                    <span class="mini-tag">Less Road Travel</span>
+                    <span class="mini-tag">Best for Nature</span>
                   </div>
                 </th>
-                <th class="col-recommended" data-compare-col="2">
+                <th class="is-rec">
                   Option 2: Srinagar &amp; Gulmarg
-                  <div class="table-badge-row">
-                    <span class="badge-pill badge-gold">Recommended Plan</span>
-                    <span class="badge-pill badge-gold">Best for Snow</span>
+                  <div>
+                    <span class="mini-tag gold">Recommended Plan</span>
+                    <span class="mini-tag gold">Best for Snow</span>
                   </div>
                 </th>
-                <th data-compare-col="3">
+                <th>
                   Option 3: Srinagar &amp; Pahalgam
-                  <div class="table-badge-row">
-                    <span class="badge-pill badge-teal">Best for Nature</span>
+                  <div>
+                    <span class="mini-tag">Best for Nature</span>
                   </div>
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="attr-col">Destinations</td>
-                <td data-compare-col="1">Patnitop, Nathatop, Sanasar</td>
-                <td class="col-recommended" data-compare-col="2"><strong>Srinagar, Gulmarg</strong></td>
-                <td data-compare-col="3">Srinagar, Pahalgam</td>
+                <td>Destinations</td>
+                <td>Patnitop, Nathatop, Sanasar</td>
+                <td class="is-rec"><strong>Srinagar, Gulmarg</strong></td>
+                <td>Srinagar, Pahalgam</td>
               </tr>
               <tr>
-                <td class="attr-col">Snow Experience</td>
-                <td data-compare-col="1">Weather dependent</td>
-                <td class="col-recommended" data-compare-col="2"><strong>Strongest snow priority</strong> (weather dependent)</td>
-                <td data-compare-col="3">Weather dependent</td>
+                <td>Snow Experience</td>
+                <td>Weather dependent</td>
+                <td class="is-rec"><strong>Strongest snow priority</strong></td>
+                <td>Weather dependent</td>
               </tr>
               <tr>
-                <td class="attr-col">Nature Views</td>
-                <td data-compare-col="1">Excellent</td>
-                <td class="col-recommended" data-compare-col="2">Excellent</td>
-                <td data-compare-col="3">Excellent</td>
+                <td>Nature Views</td>
+                <td>Excellent</td>
+                <td class="is-rec">Excellent</td>
+                <td>Excellent</td>
               </tr>
               <tr>
-                <td class="attr-col">Travel Intensity</td>
-                <td data-compare-col="1">Low to Medium</td>
-                <td class="col-recommended" data-compare-col="2">Medium</td>
-                <td data-compare-col="3">Medium to High</td>
+                <td>Travel Intensity</td>
+                <td>Low to Medium</td>
+                <td class="is-rec">Medium</td>
+                <td>Medium to High</td>
               </tr>
               <tr>
-                <td class="attr-col">Approx. Distance</td>
-                <td data-compare-col="1">300–380 km</td>
-                <td class="col-recommended" data-compare-col="2">600–650 km</td>
-                <td data-compare-col="3">650–700 km</td>
+                <td>Approx. Distance</td>
+                <td>300–380 km</td>
+                <td class="is-rec">600–650 km</td>
+                <td>650–700 km</td>
               </tr>
               <tr>
-                <td class="attr-col">Overnight Stay</td>
-                <td data-compare-col="1">Patnitop + Jammu</td>
-                <td class="col-recommended" data-compare-col="2">Srinagar (2 Nights)</td>
-                <td data-compare-col="3">Srinagar (2 Nights)</td>
+                <td>Overnight Stay</td>
+                <td>Patnitop + Jammu</td>
+                <td class="is-rec">Srinagar (2 Nights)</td>
+                <td>Srinagar (2 Nights)</td>
               </tr>
               <tr>
-                <td class="attr-col">Best For</td>
-                <td data-compare-col="1">Jammu hill stations</td>
-                <td class="col-recommended" data-compare-col="2"><strong>Snow experience</strong></td>
-                <td data-compare-col="3">Valley sightseeing</td>
+                <td>Best For</td>
+                <td>Jammu hill stations</td>
+                <td class="is-rec"><strong>Snow experience</strong></td>
+                <td>Valley sightseeing</td>
               </tr>
             </tbody>
           </table>
@@ -372,277 +183,130 @@
       </div>
     </section>
 
-    <!-- ==================== SECTION 5: DYNAMIC BUDGET CALCULATOR ==================== -->
+    <!-- ==================== CLEAN BUDGET CALCULATOR ==================== -->
     <section class="section" id="budget">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">6-Person Group Cost Estimator</span>
-          <h2 class="section-title">Interactive Trip Budget Calculator</h2>
-          <p class="section-subtitle">
-            Adjust hotel, food, activities, and highway expenses to plan within our ₹8,000–₹12,000 per-person target. Formula: <code>Per Person Cost = Total Group Cost ÷ Number of Travellers</code>.
-          </p>
+        <div class="sec-head">
+          <h2>6-Person Budget Calculator</h2>
+          <p>Pre-filled with our Maruti Ertiga (₹3,500/day) and indicative train fare (₹385/direction). Edit hotel, food, activities, and fuel/tolls to estimate per-person cost.</p>
         </div>
 
-        <div class="budget-grid">
-          <div class="budget-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px;">
-              <h3>Edit Trip Cost Inputs</h3>
-              <button type="button" class="btn btn-outline btn-sm" id="reset-budget">Reset Values</button>
+        <div class="budget-wrap">
+          <div class="budget-inputs">
+            <div class="field">
+              <label for="calc-travellers">Group Size <span>Travellers</span></label>
+              <input type="number" id="calc-travellers" value="6" min="1" max="20" />
             </div>
-            <p class="sub-note">
-              Blue tags mark traveller-supplied indicative rates; amber tags mark editable estimates that are not confirmed prices.
-            </p>
-
-            <div class="inputs-grid">
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-travellers">Group Size (Travellers)</label>
-                  <span class="cost-tag supplied">Supplied</span>
-                </div>
-                <input type="number" id="calc-travellers" value="6" min="1" max="20" step="1" />
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-days">Trip Duration (Days)</label>
-                  <span class="cost-tag supplied">Editable</span>
-                </div>
-                <input type="number" id="calc-days" value="3" min="1" max="10" step="1" />
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-car-rate">Maruti Ertiga Rental (₹ / Day)</label>
-                  <span class="cost-tag supplied">Indicative</span>
-                </div>
-                <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
-                <span class="field-hint">Base daily quote — confirm inclusions with operator.</span>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-train-fare">Train Fare (₹ / Person / Direction)</label>
-                  <span class="cost-tag supplied">Supplied</span>
-                </div>
-                <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
-                <span class="field-hint">Calculated ×2 for Delhi ↔ Jammu Tawi round trip.</span>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-hotel">Total Hotel Cost (All 6 • 2 Nights)</label>
-                  <span class="cost-tag estimated">Estimated</span>
-                </div>
-                <input type="number" id="calc-hotel" value="14000" min="0" step="500" />
-                <span class="field-hint">Example placeholder for 2–3 rooms over 2 nights.</span>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-food">Food Cost (₹ / Person / Day)</label>
-                  <span class="cost-tag estimated">Estimated</span>
-                </div>
-                <input type="number" id="calc-food" value="800" min="0" step="50" />
-                <span class="field-hint">Meals, tea, and highway breaks per person/day.</span>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-activities">Activities &amp; Local Transfers (₹ / Person)</label>
-                  <span class="cost-tag estimated">Estimated</span>
-                </div>
-                <input type="number" id="calc-activities" value="2500" min="0" step="100" />
-                <span class="field-hint">Optional Gondola, snow gear, Tangmarg 4×4 or union taxi.</span>
-              </div>
-
-              <div class="field-group">
-                <div class="field-label-row">
-                  <label for="calc-fuel-tolls">Fuel, Tolls, Parking &amp; Driver (Total)</label>
-                  <span class="cost-tag estimated">Unconfirmed</span>
-                </div>
-                <input type="number" id="calc-fuel-tolls" value="6500" min="0" step="250" />
-                <span class="field-hint">Separate unless explicitly confirmed in writing.</span>
-              </div>
-
-              <div class="field-group full">
-                <label class="checkbox-row">
-                  <input type="checkbox" id="calc-fuel-included" />
-                  <span>
-                    <strong>Mark Fuel, Tolls, Parking &amp; Driver Allowance as Included</strong> — check this <em>only after</em> written confirmation from the Maruti Ertiga rental provider.
-                  </span>
-                </label>
-              </div>
+            <div class="field">
+              <label for="calc-days">Trip Duration <span>Days</span></label>
+              <input type="number" id="calc-days" value="3" min="1" max="10" />
+            </div>
+            <div class="field">
+              <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>Indicative</span></label>
+              <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="calc-train-fare">Train Fare (₹/person/way) <span>Supplied</span></label>
+              <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
+            </div>
+            <div class="field">
+              <label for="calc-hotel">Total Hotel (2 Nights) <span>Estimated</span></label>
+              <input type="number" id="calc-hotel" value="14000" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label for="calc-food">Food (₹/person/day) <span>Estimated</span></label>
+              <input type="number" id="calc-food" value="800" min="0" step="50" />
+            </div>
+            <div class="field">
+              <label for="calc-activities">Activities &amp; Local Transfers (₹/person) <span>Estimated</span></label>
+              <input type="number" id="calc-activities" value="2500" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="calc-fuel-tolls">Fuel, Tolls, Parking &amp; Driver (Total) <span>Unconfirmed</span></label>
+              <input type="number" id="calc-fuel-tolls" value="6500" min="0" step="250" />
+            </div>
+            <div class="field full">
+              <label class="check-line">
+                <input type="checkbox" id="calc-fuel-included" />
+                <span>Fuel, tolls, parking &amp; driver allowance are confirmed included in the ₹3,500/day car quote (check only after written confirmation).</span>
+              </label>
             </div>
           </div>
 
-          <!-- Live Breakdown Summary -->
-          <aside class="budget-summary" aria-live="polite" aria-label="Calculated budget breakdown">
-            <div class="per-person-box">
-              <div class="per-person-label">Estimated Cost Per Person</div>
-              <div class="per-person-amount" id="out-per-person">₹0</div>
-              <div style="font-size:0.82rem; color:#cbd5e1;" id="out-travellers-label">6 Travellers • 3 Days</div>
-              <span class="budget-status-pill in-range" id="budget-status-pill">Calculating...</span>
+          <aside class="summary-card" aria-live="polite">
+            <div class="summary-top">
+              <div class="summary-label">Estimated Per Person</div>
+              <div class="summary-price" id="out-per-person">₹0</div>
+              <div class="summary-status" id="budget-status-pill">Calculating...</div>
             </div>
 
-            <ul class="breakdown-list">
-              <li>
-                <span>Total Car Rental (Maruti Ertiga)</span>
-                <strong id="out-car">₹0</strong>
-              </li>
-              <li>
-                <span>Total Train Fare (Round Trip)</span>
-                <strong id="out-train">₹0</strong>
-              </li>
-              <li>
-                <span>Total Accommodation (Estimated)</span>
-                <strong id="out-hotel">₹0</strong>
-              </li>
-              <li>
-                <span>Total Food Cost (Estimated)</span>
-                <strong id="out-food">₹0</strong>
-              </li>
-              <li>
-                <span>Total Activities &amp; Transfers (Estimated)</span>
-                <strong id="out-activities">₹0</strong>
-              </li>
-              <li>
-                <span>Fuel, Tolls, Parking &amp; Driver</span>
-                <strong id="out-fuel">₹0</strong>
-              </li>
-              <li class="total-row">
-                <span>Total Group Travel Cost</span>
-                <strong id="out-total-group">₹0</strong>
-              </li>
+            <ul class="summary-rows">
+              <li><span>Car Rental (Maruti Ertiga)</span><strong id="out-car">₹0</strong></li>
+              <li><span>Train Fare (Round Trip)</span><strong id="out-train">₹0</strong></li>
+              <li><span>Accommodation (Est.)</span><strong id="out-hotel">₹0</strong></li>
+              <li><span>Food (Est.)</span><strong id="out-food">₹0</strong></li>
+              <li><span>Activities &amp; Transfers (Est.)</span><strong id="out-activities">₹0</strong></li>
+              <li><span>Fuel, Tolls &amp; Driver</span><strong id="out-fuel">₹0</strong></li>
+              <li class="total"><span>Total Group Cost</span><strong id="out-total-group">₹0</strong></li>
             </ul>
 
-            <div class="car-disclaimer">
-              <strong>Important Cost Disclaimer:</strong> All totals above are estimates, not confirmed bookings. Do <strong>not</strong> assume the ₹3,500/day Maruti Ertiga rate includes fuel, driver night allowance, highway tolls, parking fees, or snow-route 4×4 / chain transfers beyond Tangmarg.
-            </div>
+            <p class="summary-disclaimer">
+              *All totals are estimates, not confirmed prices. Do not assume ₹3,500/day includes fuel, driver allowance, tolls, parking, or Tangmarg 4×4 / snow-chain transfers.
+            </p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 6: WINTER SAFETY & TRAVEL TIPS ==================== -->
-    <section class="section section-alt" id="tips">
+    <!-- ==================== WINTER TIPS + SHARE ==================== -->
+    <section class="section section-soft" id="tips">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">December Winter Preparedness</span>
-          <h2 class="section-title">Important Travel Tips &amp; Winter Safety</h2>
-          <p class="section-subtitle">
-            Essential checks for travelling across Jammu &amp; Kashmir in late December while protecting our fixed return train schedule.
-          </p>
+        <div class="sec-head">
+          <h2>December Winter Safety &amp; Travel Notes</h2>
+          <p>Key realities to keep in mind before confirming bookings for late December.</p>
         </div>
 
-        <div class="tips-grid">
-          <article class="tip-card warning-tip">
-            <div class="tip-icon" aria-hidden="true">🚆</div>
-            <h3>Protect the Fixed 6:15 PM Return Train</h3>
-            <p>
-              Our return train from Jammu Tawi on <strong>27 December at 6:15 PM</strong> is fixed. For Srinagar options (2 &amp; 3), depart very early in the morning and never assume a fixed number of driving hours on NH-44 due to winter traffic or weather restrictions.
-            </p>
-          </article>
-
-          <article class="tip-card">
-            <div class="tip-icon" aria-hidden="true">❄️</div>
-            <h3>Snowfall &amp; Access Are Weather Dependent</h3>
-            <p>
-              December snowfall is never guaranteed at Patnitop, Gulmarg, or Pahalgam. Conversely, heavy snowfall can temporarily close mountain passes or valleys. Verify live road status locally before each day's departure.
-            </p>
-          </article>
-
-          <article class="tip-card">
-            <div class="tip-icon" aria-hidden="true">🚡</div>
-            <h3>Gulmarg Gondola &amp; Tangmarg 4×4 Rules</h3>
-            <p>
-              Check official Gulmarg Gondola Phase 1 &amp; Phase 2 (Apharwat) ticket availability and weather operations in advance. During snowfall, regular cars like the Ertiga may stop at Tangmarg and require local 4×4 vehicles or snow chains.
-            </p>
-          </article>
-
-          <article class="tip-card">
-            <div class="tip-icon" aria-hidden="true">🏔️</div>
-            <h3>Pahalgam Valley Local Taxi Restrictions</h3>
-            <p>
-              In Option 3, Betaab Valley and Aru Valley access must be confirmed on the ground and typically require hiring a local Pahalgam union taxi. Baisaran and Chandanwari should not be assumed accessible in December.
-            </p>
-          </article>
-
-          <article class="tip-card">
-            <div class="tip-icon" aria-hidden="true">🚐</div>
-            <h3>Confirm Maruti Ertiga Quote Inclusions</h3>
-            <p>
-              Before finalizing the ₹3,500/day Maruti Ertiga booking, get written clarity on fuel, driver allowance, state/toll taxes, parking, heater usage, and whether the vehicle is permitted for Srinagar/hill routes.
-            </p>
-          </article>
-
-          <article class="tip-card">
-            <div class="tip-icon" aria-hidden="true">🧥</div>
-            <h3>December Packing Essentials</h3>
-            <p>
-              Carry thermal base layers, insulated windproof jackets, waterproof snow grip boots, woollen gloves/caps, power banks (cold drains batteries quickly), motion-sickness meds, and original government IDs for all 6 travellers.
-            </p>
-          </article>
+        <div class="tips-list">
+          <div class="tip">
+            <h3>Fixed 6:15 PM Return Train Buffer</h3>
+            <p>Never assume a fixed drive time from Srinagar to Jammu on 27 Dec. Start very early in the morning (around 3:30–5:00 AM) to allow buffer for NH-44 winter delays and traffic.</p>
+          </div>
+          <div class="tip">
+            <h3>Snowfall &amp; Road Access</h3>
+            <p>Snowfall is never guaranteed, and heavy snow can restrict mountain roads. Always verify live road access locally before leaving for Nathatop, Gulmarg, or Pahalgam valleys.</p>
+          </div>
+          <div class="tip">
+            <h3>Gondola &amp; Local Snow Transfers</h3>
+            <p>Check Gulmarg Gondola Phase 1 &amp; 2 availability online in advance. In snowfall, local 4×4 vehicles or snow chains may be required beyond Tangmarg; Pahalgam valleys may require local union taxis.</p>
+          </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ==================== SECTION 7: FINAL CTA ==================== -->
-    <section class="cta-section" id="choose">
-      <div class="container">
-        <div class="cta-box">
-          <div>
-            <span class="badge-pill badge-gold" style="margin-bottom:12px; display:inline-block;">Ready to Decide?</span>
-            <h2>Choose Your Travel Plan</h2>
-            <p>
-              Pick your preferred Jammu &amp; Kashmir itinerary below to generate a ready-to-share summary with routes and our live per-person budget estimate for the 6-member group.
-            </p>
-
-            <div class="plan-selector-pills" role="group" aria-label="Choose preferred travel plan">
-              <button type="button" class="select-plan-pill js-select-cta-plan" data-plan="option1">
-                Option 1: Patnitop Circuit
-              </button>
-              <button type="button" class="select-plan-pill selected js-select-cta-plan" data-plan="option2">
-                ★ Option 2: Srinagar &amp; Gulmarg
-              </button>
-              <button type="button" class="select-plan-pill js-select-cta-plan" data-plan="option3">
-                Option 3: Srinagar &amp; Pahalgam
-              </button>
-            </div>
-
-            <div class="cta-summary-preview" id="cta-summary-preview"></div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <button type="button" class="btn btn-gold" id="btn-whatsapp-share">Share Plan on WhatsApp ↗</button>
-              <button type="button" class="btn btn-ghost-light" id="btn-copy-summary">Copy Group Plan Summary</button>
+        <div class="share-bar" id="choose">
+          <div class="share-host">
+            <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="52" height="52" />
+            <div>
+              <h3 id="cta-selected-title">Selected: Option 2 — Srinagar &amp; Gulmarg</h3>
+              <p id="cta-selected-meta">25–27 Dec 2026 • Share this plan with our 6-member group</p>
             </div>
           </div>
-
-          <div class="cta-host-visual">
-            <img src="assets/images/manish-cutout.webp" alt="Manish — Travel With Manish Trip Host" loading="lazy" />
-            <div class="cta-host-caption"><strong>Travel With Manish</strong> • Delhi → Jammu &amp; Kashmir 2026</div>
+          <div class="share-actions">
+            <button type="button" class="btn btn-dark" id="btn-whatsapp-share">Share on WhatsApp ↗</button>
+            <button type="button" class="btn" id="btn-copy-summary">Copy Plan Summary</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <img src="assets/images/manish-avatar.png" alt="Manish avatar" width="32" height="32" style="border-radius:50%; object-fit:cover;" />
-        <span><strong>Travel With Manish</strong> • Jammu &amp; Kashmir Winter Group Trip (25–27 Dec 2026)</span>
-      </div>
-      <div>
-        All road distances, travel times, and budget figures are approximate and subject to December weather &amp; local conditions.
-      </div>
+      <span><strong>Travel With Manish</strong> • Delhi to Jammu &amp; Kashmir Group Trip (Dec 2026)</span>
+      <span>Distances, timings &amp; costs are approximate and subject to December weather.</span>
     </div>
   </footer>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="js/routes-data.js"></script>
   <script src="js/itineraries-data.js"></script>
