@@ -1,30 +1,32 @@
-// Travel With Manish — Clean Tabbed Itinerary, Real Road Maps & Budget Calculator
+// Travel With Manish — First-Glance Visual Tabbed Itinerary & Sticky Map
 (function () {
   "use strict";
 
   const PLANS = window.TWM_PLANS || [];
   const ROUTES = window.TWM_ROUTES || {};
-  const STORAGE_KEY = "twm_custom_timings_v2";
+  const STORAGE_KEY = "twm_custom_timings_v3";
 
-  let activePlanId = "option2"; // Recommended plan selected by default
+  let activePlanId = "option2"; // Recommended option active by default
   let editTimings = false;
   let customTimings = loadTimings();
   let mapInstance = null;
   let mapLayer = null;
-  let latestBudget = { perPerson: 0, total: 0, travellers: 6 };
+  let latestBudget = { perPerson: 5353, total: 32120, travellers: 6 };
+
+  const FLOW_STOPS = {
+    option1: ["Jammu Tawi", "Patnitop", "Nathatop", "Sanasar Lake", "Jammu Tawi (6:15 PM)"],
+    option2: ["Jammu Tawi", "Srinagar (Dal Lake)", "Gulmarg Snow", "Srinagar", "Jammu Tawi (6:15 PM)"],
+    option3: ["Jammu Tawi", "Srinagar (Dal Lake)", "Pahalgam & Valleys", "Srinagar", "Jammu Tawi (6:15 PM)"]
+  };
 
   function loadTimings() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    } catch (e) {
-      return {};
-    }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (e) { return {}; }
   }
 
   function saveTimings() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(customTimings));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(customTimings)); }
+    catch (e) {}
   }
 
   function formatINR(n) {
@@ -40,109 +42,116 @@
     showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
-  // ==================== 1. RENDER 3 OPTION TABS ====================
+  // ==================== 1. PHOTO OPTION TABS ====================
   function renderTabs() {
     const container = document.getElementById("option-tabs");
     if (!container) return;
 
     container.innerHTML = PLANS.map((p) => {
       const isActive = p.id === activePlanId;
-      const badgeText = p.recommended
+      const tagText = p.recommended
         ? "★ Recommended"
         : p.id === "option1"
-        ? "Less Road Travel"
-        : "Valley Views";
+        ? "Less Travel"
+        : "Valleys";
+      const tagClass = p.recommended ? "gold" : "teal";
 
       return `
         <button type="button"
-          class="option-tab ${isActive ? "active" : ""}"
+          class="opt-tab ${isActive ? "active" : ""} ${p.recommended ? "is-rec" : ""}"
           role="tab"
           aria-selected="${isActive ? "true" : "false"}"
           data-plan="${p.id}">
-          <div class="option-tab-top">
-            <span class="tab-num">${p.number}</span>
-            <span class="tab-pill ${p.recommended ? "rec" : ""}">${badgeText}</span>
+          <img src="${p.image}" alt="${p.shortName}" class="opt-thumb" width="82" height="82" />
+          <div class="opt-tab-body">
+            <div class="opt-top-row">
+              <span class="opt-num">${p.number}</span>
+              <span class="opt-tag ${tagClass}">${tagText}</span>
+            </div>
+            <div class="opt-title">${p.shortName}</div>
+            <div class="opt-meta">${p.distance} • ${p.snowIndicator}</div>
           </div>
-          <div class="tab-name">${p.shortName}</div>
-          <div class="tab-meta">${p.distance} • ${p.snowIndicator}</div>
+          <span class="opt-active-dot" aria-hidden="true">✓</span>
         </button>
       `;
     }).join("");
 
-    container.querySelectorAll(".option-tab").forEach((btn) => {
+    container.querySelectorAll(".opt-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-plan");
         if (id === activePlanId) return;
         activePlanId = id;
         renderTabs();
-        renderActivePlan();
+        renderStage();
         updateShareBar();
       });
     });
   }
 
-  // ==================== 2. RENDER UNIFIED ACTIVE PLAN ====================
-  function renderActivePlan() {
+  // ==================== 2. 2-COLUMN SPLIT STAGE ====================
+  function renderStage() {
     const stage = document.getElementById("plan-stage");
     const plan = PLANS.find((p) => p.id === activePlanId);
     if (!stage || !plan) return;
 
-    // Destroy previous Leaflet instance cleanly before re-rendering container
     if (mapInstance) {
       mapInstance.remove();
       mapInstance = null;
       mapLayer = null;
     }
 
-    const highlightsHtml = plan.highlights
-      .map((h) => `<span class="hl-chip">${h}</span>`)
+    // Visual route flow chips
+    const flowNodes = (FLOW_STOPS[plan.id] || [])
+      .map((name, idx, arr) => {
+        const isEdge = idx === 0 || idx === arr.length - 1;
+        const chip = `<span class="flow-node ${isEdge ? "start" : ""}">${name}</span>`;
+        return idx < arr.length - 1 ? chip + `<span class="flow-arrow">→</span>` : chip;
+      })
       .join("");
 
+    // Clean Day-by-Day Cards
     const daysHtml = plan.days
       .map((day, dIdx) => {
-        const itemsHtml = day.schedule
+        const rowsHtml = day.schedule
           .map((item, sIdx) => {
             const key = `${plan.id}_d${dIdx}_s${sIdx}`;
             const timeVal = !item.fixed && customTimings[key] ? customTimings[key] : item.time;
-            const timeEl =
+            const timeCell =
               editTimings && !item.fixed
-                ? `<input type="text" class="time-input js-time-edit" data-key="${key}" value="${timeVal.replace(/"/g, "&quot;")}" />`
-                : `<span class="time-val">${timeVal}</span>`;
+                ? `<input type="text" class="time-edit-box js-time-edit" data-key="${key}" value="${timeVal.replace(/"/g, "&quot;")}" />`
+                : `<span class="sched-time-chip">${timeVal}</span>`;
 
             return `
               <li class="${item.fixed ? "is-fixed" : ""}">
-                <div class="time-line">
-                  ${timeEl}
-                  <span class="time-tag">${item.fixed ? "Fixed Train" : "Indicative"}</span>
+                ${timeCell}
+                <div class="sched-desc">
+                  ${item.activity}
+                  <small>${item.fixed ? "Fixed" : "Approx."}</small>
                 </div>
-                <p class="act-text">${item.activity}</p>
               </li>
             `;
           })
           .join("");
 
         return `
-          <div class="day-col">
-            <div class="day-head">
-              <div class="day-num">${day.dayLabel}</div>
-              <div class="day-title">${day.date}</div>
-              <div class="day-route">${day.route}</div>
+          <div class="day-block">
+            <div class="day-block-head">
+              <div class="day-badge"><span>${day.dayLabel}</span> ${day.date}</div>
+              <div class="day-route-pill">${day.route}</div>
             </div>
-            <ul class="schedule-list">${itemsHtml}</ul>
+            <ul class="schedule-rows">${rowsHtml}</ul>
           </div>
         `;
       })
       .join("");
 
+    // Compact legs list for right card
     const legsHtml = plan.routeOverview
       .map(
         (leg) => `
         <li>
-          <div>
-            <span class="leg-name">${leg.from} → ${leg.to}</span>
-            <span class="leg-note">${leg.note}</span>
-          </div>
-          <span class="leg-km">${leg.approxKm}</span>
+          <span>${leg.from} → ${leg.to}</span>
+          <strong>${leg.approxKm}</strong>
         </li>
       `
       )
@@ -151,105 +160,94 @@
     const notesHtml = plan.importantNotes.map((n) => `<li>${n}</li>`).join("");
 
     stage.innerHTML = `
-      <!-- Top Split: Photo + Summary -->
-      <div class="plan-hero-banner">
-        <div class="plan-photo-wrap">
+      <!-- LEFT COLUMN: Visual Banner + Route Flow + Scannable 3-Day Schedule -->
+      <article class="itinerary-card">
+        <div class="stage-banner">
           <img src="${plan.image}" alt="${plan.imageAlt}" width="1000" height="562" />
-        </div>
-        <div class="plan-intro">
-          <div class="plan-intro-tag ${plan.recommended ? "is-rec" : ""}">
-            ${plan.number}${plan.recommended ? " • Recommended for Snowfall" : ""}
-          </div>
-          <h3>${plan.title}</h3>
-          <p>${plan.shortDescription}</p>
-
-          <div class="plan-stats-row">
-            <div>
-              <span class="stat-label">Approx. Road Distance</span>
-              <span class="stat-val">${plan.distance}</span>
-            </div>
-            <div>
-              <span class="stat-label">Snow Priority</span>
-              <span class="stat-val">${plan.snowIndicator}</span>
-            </div>
-            <div>
-              <span class="stat-label">Overnight Stays</span>
-              <span class="stat-val">${plan.stays}</span>
-            </div>
-            <div>
-              <span class="stat-label">Travel Intensity</span>
-              <span class="stat-val">${plan.intensity}</span>
-            </div>
-          </div>
-
-          <div class="highlights-inline">${highlightsHtml}</div>
-        </div>
-      </div>
-
-      <!-- Day-Wise Itinerary -->
-      <div class="stage-section">
-        <div class="stage-bar">
-          <h4>Day-Wise Schedule (${plan.shortName})</h4>
-          <div class="stage-tools">
-            <button type="button" class="btn" id="btn-edit-timings">
-              ${editTimings ? "Done Editing ✓" : "Edit Indicative Timings"}
-            </button>
-            ${
-              Object.keys(customTimings).length
-                ? `<button type="button" class="btn" id="btn-reset-timings">Reset</button>`
-                : ""
-            }
+          <div class="stage-banner-scrim">
+            <span class="opt-tag ${plan.recommended ? "gold" : "teal"}" style="align-self:flex-start;">
+              ${plan.number}${plan.recommended ? " • Recommended for Snowfall" : ""}
+            </span>
+            <h2>${plan.title}</h2>
+            <p>${plan.shortDescription}</p>
           </div>
         </div>
-        <div class="days-grid">${daysHtml}</div>
-      </div>
 
-      <!-- Interactive Road Route Map -->
-      <div class="stage-section">
-        <div class="stage-bar">
-          <h4>Road Route Map from Jammu Tawi</h4>
-          <a href="${plan.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">
-            Open in Google Maps ↗
+        <div class="route-flow" aria-label="Route sequence">
+          ${flowNodes}
+        </div>
+
+        <div class="days-wrapper">
+          <div class="days-header-bar">
+            <h3>Day-by-Day Itinerary</h3>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-clean" id="btn-edit-timings">
+                ${editTimings ? "Done Editing ✓" : "Edit Timings"}
+              </button>
+              ${
+                Object.keys(customTimings).length
+                  ? `<button type="button" class="btn-clean" id="btn-reset-timings">Reset</button>`
+                  : ""
+              }
+            </div>
+          </div>
+
+          ${daysHtml}
+        </div>
+      </article>
+
+      <!-- RIGHT COLUMN: Sticky Real Road Map + Quick Stats + Notes -->
+      <aside class="map-sticky-card">
+        <div class="map-box-wrap">
+          <div id="route-map" aria-label="Road route map for ${plan.shortName}"></div>
+        </div>
+
+        <div class="map-card-body">
+          <div class="quick-stats">
+            <div class="q-stat">
+              <span class="q-stat-k">Total Road Distance</span>
+              <span class="q-stat-v">${plan.distance}</span>
+            </div>
+            <div class="q-stat">
+              <span class="q-stat-k">Snow Priority</span>
+              <span class="q-stat-v">${plan.snowIndicator}</span>
+            </div>
+            <div class="q-stat">
+              <span class="q-stat-k">Overnight Stays</span>
+              <span class="q-stat-v">${plan.stays}</span>
+            </div>
+            <div class="q-stat">
+              <span class="q-stat-k">Road Intensity</span>
+              <span class="q-stat-v">${plan.intensity}</span>
+            </div>
+          </div>
+
+          <ul class="legs-compact">${legsHtml}</ul>
+
+          <a href="${plan.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-clean btn-primary" style="width:100%;">
+            Open Full Route in Google Maps ↗
           </a>
-        </div>
-        <div class="map-split">
-          <div id="route-map" aria-label="Interactive road route map for ${plan.shortName}"></div>
-          <div class="route-legs">
-            <ul class="legs-list">${legsHtml}</ul>
-            <p style="margin:0; font-size:0.78rem; color:var(--ink-3);">
-              Red pin (S) marks Jammu Tawi Railway Station (Start &amp; Fixed 6:15 PM Return). Click any numbered pin on the map for stop details.
-            </p>
+
+          <div class="notes-compact">
+            <h4>December Notes (${plan.number})</h4>
+            <ul>${notesHtml}</ul>
           </div>
         </div>
-      </div>
-
-      <!-- Important Notes -->
-      <div class="stage-section">
-        <div class="stage-bar" style="margin-bottom:14px;">
-          <h4>Important Notes for ${plan.number}</h4>
-        </div>
-        <ul class="notes-list">${notesHtml}</ul>
-      </div>
+      </aside>
     `;
 
     // Wire timing controls
-    const editBtn = document.getElementById("btn-edit-timings");
-    if (editBtn) {
-      editBtn.addEventListener("click", () => {
-        editTimings = !editTimings;
-        renderActivePlan();
-      });
-    }
+    document.getElementById("btn-edit-timings")?.addEventListener("click", () => {
+      editTimings = !editTimings;
+      renderStage();
+    });
 
-    const resetBtn = document.getElementById("btn-reset-timings");
-    if (resetBtn) {
-      resetBtn.addEventListener("click", () => {
-        customTimings = {};
-        saveTimings();
-        renderActivePlan();
-        showToast("Indicative timings reset.");
-      });
-    }
+    document.getElementById("btn-reset-timings")?.addEventListener("click", () => {
+      customTimings = {};
+      saveTimings();
+      renderStage();
+      showToast("Timings reset to defaults.");
+    });
 
     stage.querySelectorAll(".js-time-edit").forEach((input) => {
       input.addEventListener("input", () => {
@@ -258,11 +256,10 @@
       });
     });
 
-    // Render Leaflet real road route map
-    renderLeafletMap(plan);
+    renderMap(plan);
   }
 
-  function renderLeafletMap(plan) {
+  function renderMap(plan) {
     const mapEl = document.getElementById("route-map");
     const routeData = ROUTES[plan.id];
     if (!mapEl || !routeData || typeof L === "undefined") return;
@@ -271,19 +268,19 @@
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
-      attribution: "&copy; OpenStreetMap • OSRM Road Route"
+      attribution: "&copy; OpenStreetMap • OSRM"
     }).addTo(mapInstance);
 
     mapLayer = L.layerGroup().addTo(mapInstance);
 
     if (Array.isArray(routeData.roadPath) && routeData.roadPath.length > 1) {
       const line = L.polyline(routeData.roadPath, {
-        color: plan.recommended ? "#b45309" : "#0f766e",
+        color: plan.recommended ? "#d97706" : "#0f766e",
         weight: 4,
-        opacity: 0.92,
+        opacity: 0.95,
         lineJoin: "round"
       }).addTo(mapLayer);
-      mapInstance.fitBounds(line.getBounds(), { padding: [30, 30] });
+      mapInstance.fitBounds(line.getBounds(), { padding: [26, 26] });
     }
 
     const seen = new Set();
@@ -294,16 +291,15 @@
       seen.add(key);
 
       const isStart = idx === 0;
-      const label = isStart ? "S" : String(order++);
       const icon = L.divIcon({
         className: "",
-        html: `<div class="twm-pin ${isStart ? "start" : ""}">${label}</div>`,
+        html: `<div class="twm-pin ${isStart ? "start" : ""}">${isStart ? "S" : order++}</div>`,
         iconSize: [26, 26],
         iconAnchor: [13, 13]
       });
 
       L.marker([stop.lat, stop.lng], { icon })
-        .bindPopup(`<strong>${stop.name}</strong><br/><small>${stop.day} — ${stop.note}</small>`)
+        .bindPopup(`<strong>${stop.name}</strong><br/><small>${stop.day}</small>`)
         .addTo(mapLayer);
     });
   }
@@ -349,43 +345,42 @@
 
     const status = document.getElementById("budget-status-pill");
     if (status) {
-      if (perPerson <= 6000) {
-        status.textContent = `Within ₹5k–₹6k target ✓ (${travellers} travellers • ${days} days)`;
-      } else {
-        status.textContent = `Above ₹6k target — adjust food/hotel/activities`;
-      }
+      status.textContent =
+        perPerson <= 6000
+          ? `Within ₹5k–₹6k target ✓ (${travellers} people • ${days} days)`
+          : `Above ₹6k target — adjust hotel/food/activities`;
     }
 
     updateShareBar();
   }
 
-  // ==================== 4. SHARE BAR ====================
+  // ==================== 4. SHARE ====================
   function updateShareBar() {
     const plan = PLANS.find((p) => p.id === activePlanId) || PLANS[1];
     const titleEl = document.getElementById("cta-selected-title");
     const metaEl = document.getElementById("cta-selected-meta");
     if (titleEl) titleEl.textContent = `Selected: ${plan.number} — ${plan.shortName}`;
     if (metaEl) {
-      metaEl.textContent = `~${formatINR(latestBudget.perPerson)}/person est. (${latestBudget.travellers} travellers) • ${plan.distance} • Fixed return: 27 Dec 6:15 PM`;
+      metaEl.textContent = `~${formatINR(latestBudget.perPerson)}/person (${latestBudget.travellers} travellers) • ${plan.distance} • Fixed Return: 27 Dec 6:15 PM`;
     }
   }
 
   function buildShareText() {
     const plan = PLANS.find((p) => p.id === activePlanId) || PLANS[1];
     return [
-      `Travel With Manish — Jammu & Kashmir Plan (25–27 Dec 2026)`,
+      `Travel With Manish — Kashmir Winter Trip (24–28 Dec 2026)`,
       `Plan: ${plan.number} — ${plan.title}`,
       `Approx. Distance: ${plan.distance} | Stays: ${plan.stays}`,
       `Car: Maruti Ertiga (₹3,500/day — fuel, tolls & parking included)`,
-      `Est. Budget: ~${formatINR(latestBudget.perPerson)}/person (~${formatINR(latestBudget.total)} total for ${latestBudget.travellers})`,
+      `Budget Estimate: ~${formatINR(latestBudget.perPerson)}/person (~${formatINR(latestBudget.total)} total for ${latestBudget.travellers})`,
       `Train: 24 Dec 10:10 PM Delhi → 25 Dec 7:30 AM Jammu Tawi | Return FIXED 27 Dec 6:15 PM Jammu Tawi → 28 Dec 3:50 AM Delhi`,
-      `Route Map: ${plan.googleMapsUrl}`
+      `Google Maps Route: ${plan.googleMapsUrl}`
     ].join("\n");
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     renderTabs();
-    renderActivePlan();
+    renderStage();
 
     [
       "calc-travellers",

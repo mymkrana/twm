@@ -3,294 +3,255 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel With Manish — Jammu &amp; Kashmir Winter Plan (25–27 Dec 2026)</title>
-  <meta name="description" content="Compare 3 Jammu &amp; Kashmir winter itineraries starting from Jammu Tawi Railway Station (25–27 Dec 2026) for 6 travellers in a Maruti Ertiga." />
-
+  <title>Travel With Manish — Delhi to Kashmir Winter Trip (24–28 Dec 2026)</title>
+  <meta name="description" content="Compare 3 clean Jammu &amp; Kashmir winter itineraries starting from Jammu Tawi for 6 travellers in a Maruti Ertiga (₹3,500/day all-inclusive)." />
   <meta property="og:title" content="Travel With Manish — Jammu &amp; Kashmir Winter Plan" />
-  <meta property="og:description" content="3 curated winter itineraries from Jammu Tawi: Patnitop, Gulmarg (Recommended), and Pahalgam. Interactive road maps &amp; 6-person budget calculator." />
   <meta property="og:image" content="assets/images/hero-kashmir.jpg" />
 
   <link rel="icon" type="image/png" href="assets/images/manish-avatar.png" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Minimal Header -->
-  <header class="header">
-    <div class="container header-inner">
+  <!-- Sticky Minimal Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
       <a href="#top" class="brand">
-        <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="36" height="36" />
-        <span class="brand-title">Travel With Manish</span>
+        <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="38" height="38" />
+        <div class="brand-info">
+          <span class="brand-name">Travel With Manish</span>
+          <span class="brand-sub">Delhi → Kashmir • Dec 2026</span>
+        </div>
       </a>
-      <nav class="nav" aria-label="Main navigation">
+
+      <nav class="nav-links" aria-label="Main navigation">
         <a href="#plans">3 Plans</a>
         <a href="#compare">Compare</a>
-        <a href="#budget">Budget</a>
-        <a href="#tips">Winter Tips</a>
-        <a href="#choose" class="nav-cta">Share Plan</a>
+        <a href="#budget">Budget (₹5k–6k)</a>
+        <a href="#share" class="nav-btn">Share Plan</a>
       </nav>
     </div>
   </header>
 
-  <!-- Clean Editorial Hero -->
+  <!-- Hero -->
   <section class="hero" id="top">
-    <img src="assets/images/hero-kashmir.jpg" alt="Snow-covered Himalayan peaks of Kashmir in December winter" class="hero-img" width="1600" height="900" />
-    <div class="hero-scrim" aria-hidden="true"></div>
+    <img src="assets/images/hero-kashmir.jpg" alt="Snow-covered Himalayan mountains in Kashmir" class="hero-bg" width="1600" height="900" />
+    <div class="hero-overlay" aria-hidden="true"></div>
 
-    <div class="container hero-inner">
-      <div class="hero-kicker">Delhi → Jammu &amp; Kashmir • 24–28 December 2026</div>
-      <h1>Choose Your Perfect Jammu &amp; Kashmir Travel Plan</h1>
-      <p class="hero-sub">
-        Three carefully planned itineraries starting from Jammu Tawi, designed around our time, budget and winter travel preferences.
-      </p>
-      <div class="hero-meta">
-        <span><strong>6 Travellers</strong></span>
-        <span><strong>Maruti Ertiga</strong> • ₹3,500/day (All Inclusive)</span>
-        <span>Target: <strong>₹5,000–₹6,000</strong> / person</span>
-        <span>Priority: <strong>Snowfall &amp; Views</strong></span>
+    <div class="container hero-content">
+      <div class="hero-badge">Delhi → Jammu Tawi → Kashmir • 24–28 Dec 2026</div>
+      <h1>Choose Your Kashmir Winter Plan</h1>
+      <p>Click any of the 3 options below to see the exact day-by-day schedule, real highway map, and budget at a glance.</p>
+      <div class="hero-pills">
+        <span class="hero-pill">6 Travellers</span>
+        <span class="hero-pill">Maruti Ertiga • ₹3,500/day (All Incl.)</span>
+        <span class="hero-pill">Target: ₹5,000–₹6,000 / person</span>
+        <span class="hero-pill warn">Fixed Return Train: 27 Dec • 6:15 PM</span>
       </div>
     </div>
   </section>
 
-  <!-- Fixed Delhi ↔ Jammu Train Schedule (from user's timetable) -->
-  <section class="schedule-strip" aria-label="Train travel schedule">
-    <div class="container schedule-grid">
-      <div class="sched-item">
-        <div class="sched-time">24 Dec • 10:10 PM</div>
-        <div class="sched-title">Train from Delhi</div>
-        <div class="sched-note">Sleeper class (₹385/person indicative)</div>
-      </div>
-      <div class="sched-item">
-        <div class="sched-time">25 Dec • 7:30 AM</div>
-        <div class="sched-title">Arrive Jammu Tawi</div>
-        <div class="sched-note">Car departure around 8:00 AM</div>
-      </div>
-      <div class="sched-item is-fixed">
-        <div class="sched-time">27 Dec • 6:15 PM (Fixed)</div>
-        <div class="sched-title">Return Train to Delhi</div>
-        <div class="sched-note">Reach Jammu Tawi with winter buffer</div>
-      </div>
-      <div class="sched-item">
-        <div class="sched-time">28 Dec • 3:50 AM</div>
-        <div class="sched-title">Delhi Arrival</div>
-        <div class="sched-note">Verify waitlist/confirmation before travel</div>
-      </div>
-    </div>
-  </section>
+  <!-- Main Interactive Planner (Overlaps Hero so 3 Photo Tabs are visible immediately!) -->
+  <main class="planner-wrap" id="plans">
+    <div class="container">
+      <!-- 3 Visual Photo Tabs -->
+      <div class="option-tabs" role="tablist" aria-label="Choose a travel option" id="option-tabs"></div>
 
-  <main>
-    <!-- ==================== 3 OPTION TABS + UNIFIED VIEW ==================== -->
-    <section class="section" id="plans">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Select an Option to View Itinerary &amp; Route</h2>
-          <p>Click any of the three plans below to inspect its complete day-by-day schedule, real highway route map, and December notes.</p>
+      <!-- Visual Delhi ↔ Jammu Train Timeline -->
+      <div class="train-track-card" aria-label="Fixed Delhi to Jammu train schedule">
+        <div class="train-track-label">
+          <span>Delhi ↔ Jammu Tawi Train Schedule (₹385 / person each way)</span>
+          <span style="color:var(--red);">Return train 6:15 PM is fixed — keep winter highway buffer</span>
         </div>
-
-        <!-- 3 Clean Clickable Option Tabs -->
-        <div class="option-tabs" role="tablist" aria-label="Jammu and Kashmir travel options" id="option-tabs"></div>
-
-        <!-- Active Plan Unified Panel (Photo + Stats + Day-wise Itinerary + Real Road Map + Notes) -->
-        <div class="plan-stage" id="plan-stage" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- ==================== CLEAN COMPARISON TABLE ==================== -->
-    <section class="section section-soft" id="compare">
-      <div class="container">
-        <div class="sec-head">
-          <h2>Side-by-Side Comparison</h2>
-          <p>Compare snow priority, road intensity, approximate driving distance, and overnight stays at a glance.</p>
-        </div>
-
-        <div class="table-box">
-          <table class="cmp-table">
-            <thead>
-              <tr>
-                <th>Attribute</th>
-                <th>
-                  Option 1: Patnitop Circuit
-                  <div>
-                    <span class="mini-tag">Less Road Travel</span>
-                    <span class="mini-tag">Best for Nature</span>
-                  </div>
-                </th>
-                <th class="is-rec">
-                  Option 2: Srinagar &amp; Gulmarg
-                  <div>
-                    <span class="mini-tag gold">Recommended Plan</span>
-                    <span class="mini-tag gold">Best for Snow</span>
-                  </div>
-                </th>
-                <th>
-                  Option 3: Srinagar &amp; Pahalgam
-                  <div>
-                    <span class="mini-tag">Best for Nature</span>
-                  </div>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Destinations</td>
-                <td>Patnitop, Nathatop, Sanasar</td>
-                <td class="is-rec"><strong>Srinagar, Gulmarg</strong></td>
-                <td>Srinagar, Pahalgam</td>
-              </tr>
-              <tr>
-                <td>Snow Experience</td>
-                <td>Weather dependent</td>
-                <td class="is-rec"><strong>Strongest snow priority</strong></td>
-                <td>Weather dependent</td>
-              </tr>
-              <tr>
-                <td>Nature Views</td>
-                <td>Excellent</td>
-                <td class="is-rec">Excellent</td>
-                <td>Excellent</td>
-              </tr>
-              <tr>
-                <td>Travel Intensity</td>
-                <td>Low to Medium</td>
-                <td class="is-rec">Medium</td>
-                <td>Medium to High</td>
-              </tr>
-              <tr>
-                <td>Approx. Distance</td>
-                <td>300–380 km</td>
-                <td class="is-rec">600–650 km</td>
-                <td>650–700 km</td>
-              </tr>
-              <tr>
-                <td>Overnight Stay</td>
-                <td>Patnitop + Jammu</td>
-                <td class="is-rec">Srinagar (2 Nights)</td>
-                <td>Srinagar (2 Nights)</td>
-              </tr>
-              <tr>
-                <td>Best For</td>
-                <td>Jammu hill stations</td>
-                <td class="is-rec"><strong>Snow experience</strong></td>
-                <td>Valley sightseeing</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== CLEAN BUDGET CALCULATOR ==================== -->
-    <section class="section" id="budget">
-      <div class="container">
-        <div class="sec-head">
-          <h2>6-Person Budget Calculator</h2>
-          <p>Pre-filled for our <strong>₹5,000–₹6,000 per person</strong> target — Maruti Ertiga ₹3,500/day (fuel, tolls &amp; parking included), train ₹385/direction, and ₹8,000 total hotel.</p>
-        </div>
-
-        <div class="budget-wrap">
-          <div class="budget-inputs">
-            <div class="field">
-              <label for="calc-travellers">Group Size <span>Travellers</span></label>
-              <input type="number" id="calc-travellers" value="6" min="1" max="20" />
-            </div>
-            <div class="field">
-              <label for="calc-days">Trip Duration <span>Days</span></label>
-              <input type="number" id="calc-days" value="3" min="1" max="10" />
-            </div>
-            <div class="field">
-              <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>Fuel &amp; Parking Incl.</span></label>
-              <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
-            </div>
-            <div class="field">
-              <label for="calc-train-fare">Train Fare (₹/person/way) <span>Round Trip ×2</span></label>
-              <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
-            </div>
-            <div class="field">
-              <label for="calc-hotel">Total Hotel (2 Nights) <span>Group Total</span></label>
-              <input type="number" id="calc-hotel" value="8000" min="0" step="500" />
-            </div>
-            <div class="field">
-              <label for="calc-food">Food (₹/person/day) <span>Editable</span></label>
-              <input type="number" id="calc-food" value="500" min="0" step="50" />
-            </div>
-            <div class="field full">
-              <label for="calc-activities">Optional Activities / Snow Transfers (₹/person) <span>Leave 0 if none</span></label>
-              <input type="number" id="calc-activities" value="0" min="0" step="100" placeholder="0" />
-            </div>
-          </div>
-
-          <aside class="summary-card" aria-live="polite">
-            <div class="summary-top">
-              <div class="summary-label">Estimated Per Person</div>
-              <div class="summary-price" id="out-per-person">₹0</div>
-              <div class="summary-status" id="budget-status-pill">Calculating...</div>
-            </div>
-
-            <ul class="summary-rows">
-              <li><span>Maruti Ertiga (All Inclusive)</span><strong id="out-car">₹0</strong></li>
-              <li><span>Train Fare (Round Trip)</span><strong id="out-train">₹0</strong></li>
-              <li><span>Hotel Stay (2 Nights)</span><strong id="out-hotel">₹0</strong></li>
-              <li><span>Food</span><strong id="out-food">₹0</strong></li>
-              <li><span>Optional Activities / Transfers</span><strong id="out-activities">₹0</strong></li>
-              <li class="total"><span>Total Group Cost</span><strong id="out-total-group">₹0</strong></li>
-            </ul>
-
-            <p class="summary-disclaimer">
-              Car rate (₹3,500/day) includes fuel, tolls, parking &amp; driver as per your quote. Note: Optional Gondola tickets or local 4×4 snow transfers (if snowfall occurs beyond Tangmarg) can be added in Optional Activities above.
-            </p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== WINTER TIPS + SHARE ==================== -->
-    <section class="section section-soft" id="tips">
-      <div class="container">
-        <div class="sec-head">
-          <h2>December Winter Safety &amp; Travel Notes</h2>
-          <p>Key realities to keep in mind before confirming bookings for late December.</p>
-        </div>
-
-        <div class="tips-list">
-          <div class="tip">
-            <h3>Fixed 6:15 PM Return Train Buffer</h3>
-            <p>Never assume a fixed drive time from Srinagar to Jammu on 27 Dec. Start very early in the morning (around 3:30–5:00 AM) to allow buffer for NH-44 winter delays and traffic.</p>
-          </div>
-          <div class="tip">
-            <h3>Snowfall &amp; Road Access</h3>
-            <p>Snowfall is never guaranteed, and heavy snow can restrict mountain roads. Always verify live road access locally before leaving for Nathatop, Gulmarg, or Pahalgam valleys.</p>
-          </div>
-          <div class="tip">
-            <h3>Gondola &amp; Local Snow Transfers</h3>
-            <p>Check Gulmarg Gondola Phase 1 &amp; 2 availability online in advance. In snowfall, local 4×4 vehicles or snow chains may be required beyond Tangmarg; Pahalgam valleys may require local union taxis.</p>
-          </div>
-        </div>
-
-        <div class="share-bar" id="choose">
-          <div class="share-host">
-            <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="52" height="52" />
+        <div class="train-steps">
+          <div class="train-step">
+            <span class="train-dot" aria-hidden="true"></span>
             <div>
-              <h3 id="cta-selected-title">Selected: Option 2 — Srinagar &amp; Gulmarg</h3>
-              <p id="cta-selected-meta">25–27 Dec 2026 • Share this plan with our 6-member group</p>
+              <div class="train-when">24 Dec • 10:10 PM</div>
+              <div class="train-place">Depart Delhi</div>
+              <div class="train-sub">Overnight Sleeper train</div>
             </div>
           </div>
-          <div class="share-actions">
-            <button type="button" class="btn btn-dark" id="btn-whatsapp-share">Share on WhatsApp ↗</button>
-            <button type="button" class="btn" id="btn-copy-summary">Copy Plan Summary</button>
+          <div class="train-step">
+            <span class="train-dot" aria-hidden="true"></span>
+            <div>
+              <div class="train-when">25 Dec • 7:30 AM</div>
+              <div class="train-place">Arrive Jammu Tawi</div>
+              <div class="train-sub">Maruti Ertiga starts ~8:00 AM</div>
+            </div>
+          </div>
+          <div class="train-step fixed">
+            <span class="train-dot" aria-hidden="true"></span>
+            <div>
+              <div class="train-when">27 Dec • 6:15 PM (FIXED)</div>
+              <div class="train-place">Return from Jammu Tawi</div>
+              <div class="train-sub">Reach station well in advance</div>
+            </div>
+          </div>
+          <div class="train-step">
+            <span class="train-dot" aria-hidden="true"></span>
+            <div>
+              <div class="train-when">28 Dec • 3:50 AM</div>
+              <div class="train-place">Arrive Delhi</div>
+              <div class="train-sub">Verify ticket confirmation</div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+
+      <!-- 2-Column Split: Left = Clean Day-Wise Itinerary, Right = Sticky Real Road Map -->
+      <div class="plan-stage" id="plan-stage" aria-live="polite"></div>
+    </div>
   </main>
 
+  <!-- Quick Comparison Table -->
+  <section class="section section-white" id="compare">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Quick Comparison</h2>
+        <p>Option 2 (Srinagar + Gulmarg) is recommended for snowfall; Option 1 has the least highway travel.</p>
+      </div>
+
+      <div class="table-card">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Compare</th>
+              <th>Option 1: Patnitop Circuit</th>
+              <th class="is-rec">★ Option 2: Srinagar &amp; Gulmarg</th>
+              <th>Option 3: Srinagar &amp; Pahalgam</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Destinations</td>
+              <td>Patnitop, Nathatop, Sanasar</td>
+              <td class="is-rec"><strong>Srinagar, Gulmarg</strong></td>
+              <td>Srinagar, Pahalgam</td>
+            </tr>
+            <tr>
+              <td>Snow Priority</td>
+              <td>Weather dependent</td>
+              <td class="is-rec"><strong>Strongest snow priority</strong></td>
+              <td>Weather dependent</td>
+            </tr>
+            <tr>
+              <td>Road Intensity</td>
+              <td>Low to Medium (Less Road Travel)</td>
+              <td class="is-rec">Medium</td>
+              <td>Medium to High</td>
+            </tr>
+            <tr>
+              <td>Approx. Distance</td>
+              <td>300–380 km</td>
+              <td class="is-rec">600–650 km</td>
+              <td>650–700 km</td>
+            </tr>
+            <tr>
+              <td>Overnight Stays</td>
+              <td>Patnitop + Jammu</td>
+              <td class="is-rec">Srinagar (2 Nights)</td>
+              <td>Srinagar (2 Nights)</td>
+            </tr>
+            <tr>
+              <td>Best For</td>
+              <td>Relaxed hill stations &amp; nature</td>
+              <td class="is-rec"><strong>Snow experience</strong></td>
+              <td>Valley &amp; river views</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Budget Calculator -->
+  <section class="section" id="budget">
+    <div class="container">
+      <div class="sec-head">
+        <h2>6-Person Budget Calculator</h2>
+        <p>Pre-filled for our <strong>₹5,000–₹6,000 per person</strong> target. Maruti Ertiga ₹3,500/day includes fuel, tolls &amp; parking.</p>
+      </div>
+
+      <div class="budget-grid">
+        <div class="budget-form-card">
+          <div class="field">
+            <label for="calc-travellers">Group Size <span>People</span></label>
+            <input type="number" id="calc-travellers" value="6" min="1" max="20" />
+          </div>
+          <div class="field">
+            <label for="calc-days">Duration <span>Days</span></label>
+            <input type="number" id="calc-days" value="3" min="1" max="10" />
+          </div>
+          <div class="field">
+            <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>All Inclusive</span></label>
+            <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
+          </div>
+          <div class="field">
+            <label for="calc-train-fare">Train Fare (₹/person/way) <span>×2 Round Trip</span></label>
+            <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
+          </div>
+          <div class="field">
+            <label for="calc-hotel">Total Hotel (2 Nights) <span>For all 6</span></label>
+            <input type="number" id="calc-hotel" value="8000" min="0" step="500" />
+          </div>
+          <div class="field">
+            <label for="calc-food">Food (₹/person/day) <span>Editable</span></label>
+            <input type="number" id="calc-food" value="500" min="0" step="50" />
+          </div>
+          <div class="field full">
+            <label for="calc-activities">Optional Activities / Gondola / 4×4 (₹/person) <span>Leave 0 if none</span></label>
+            <input type="number" id="calc-activities" value="0" min="0" step="100" placeholder="0" />
+          </div>
+        </div>
+
+        <aside class="budget-summary-card" aria-live="polite">
+          <div class="per-person-label">Estimated Cost Per Person</div>
+          <div class="per-person-price" id="out-per-person">₹5,353</div>
+          <div class="budget-badge" id="budget-status-pill">Within ₹5k–₹6k target ✓</div>
+
+          <ul class="budget-rows">
+            <li><span>Maruti Ertiga (All Inclusive)</span><strong id="out-car">₹10,500</strong></li>
+            <li><span>Train Fare (Round Trip)</span><strong id="out-train">₹4,620</strong></li>
+            <li><span>Hotel (2 Nights Total)</span><strong id="out-hotel">₹8,000</strong></li>
+            <li><span>Food</span><strong id="out-food">₹9,000</strong></li>
+            <li><span>Optional Activities</span><strong id="out-activities">₹0</strong></li>
+            <li class="total"><span>Total Group Cost</span><strong id="out-total-group">₹32,120</strong></li>
+          </ul>
+
+          <p class="budget-note">
+            Ertiga ₹3,500/day includes fuel, tolls &amp; parking as per your quote. Optional Gondola tickets or snow 4×4 beyond Tangmarg (if snowing) can be added above.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Share Bar -->
+  <section class="section" style="padding-top:0;" id="share">
+    <div class="container">
+      <div class="share-card">
+        <div class="share-host">
+          <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="54" height="54" />
+          <div>
+            <h3 id="cta-selected-title">Selected: Option 2 — Srinagar &amp; Gulmarg</h3>
+            <p id="cta-selected-meta">25–27 Dec 2026 • Share this plan with the group</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn-clean btn-primary" id="btn-whatsapp-share">Share on WhatsApp ↗</button>
+          <button type="button" class="btn-clean" id="btn-copy-summary">Copy Summary</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
-    <div class="container footer-inner">
-      <span><strong>Travel With Manish</strong> • Delhi to Jammu &amp; Kashmir Group Trip (Dec 2026)</span>
-      <span>Distances, timings &amp; costs are approximate and subject to December weather.</span>
+    <div class="container">
+      <strong>Travel With Manish</strong> • Delhi → Jammu &amp; Kashmir Group Trip (Dec 2026) • All road timings &amp; winter access are approximate and weather-dependent.
     </div>
   </footer>
 
