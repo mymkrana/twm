@@ -18,8 +18,8 @@
   let chakrataMap = null;
   let chakrataRendered = false;
 
-  let latestBudget = { perPerson: 5353, total: 32120, travellers: 6 };
-  let latestCkBudget = { perPerson: 6000, total: 36000 };
+  let latestBudget = { perPerson: 5970, total: 29850, travellers: 5 };
+  let latestCkBudget = { perPerson: 6000, total: 30000 };
 
   const FLOW_STOPS = {
     option1: ["Jammu Tawi", "Patnitop", "Nathatop", "Sanasar Lake", "Jammu Tawi (6:15 PM)"],
@@ -443,7 +443,7 @@
           <div class="stage-banner">
             <img src="assets/images/chakrata-lokhandi.jpg" alt="Lokhandi Snow Point near Chakrata" width="1000" height="562" />
             <div class="stage-banner-scrim">
-              <span class="opt-tag gold" style="align-self:flex-start;">Uttarakhand Winter Plan • 6 लोग</span>
+              <span class="opt-tag gold" style="align-self:flex-start;">Uttarakhand Winter Plan • 5 लोग</span>
               <h2>${CHAKRATA.title}</h2>
               <p>${CHAKRATA.subtitle}</p>
             </div>
@@ -509,7 +509,7 @@
             <tr>
               <th>Property &amp; Type</th>
               <th>Location</th>
-              <th>6 लोगों के लिए Rooms</th>
+              <th>5 लोगों के लिए Rooms</th>
               <th>Indicative Rate</th>
               <th>Amenities &amp; Booking</th>
             </tr>
@@ -626,7 +626,7 @@
     const trans = onward + ret;
     const miscTotal = misc + emergency;
     const total = trans + hotel + food + local + entry + miscTotal;
-    const pp = total / 6;
+    const pp = total / 5;
 
     latestCkBudget = { perPerson: pp, total };
 
@@ -643,21 +643,21 @@
     const status = document.getElementById("ck-status");
     if (status) {
       status.textContent =
-        total <= 36000
-          ? `Within ₹36,000 (₹6,000/person) Budget ✓`
-          : `₹${Math.round(total - 36000).toLocaleString("en-IN")} over ₹36,000 — adjust hotel/transport`;
+        total <= 30000
+          ? `Within ₹30,000 (₹6,000/person) Budget ✓`
+          : `₹${Math.round(total - 30000).toLocaleString("en-IN")} over ₹30,000 — adjust hotel/transport`;
     }
   }
 
   function buildChakrataShareText() {
     return [
       `Travel With Manish — Chakrata + Lokhandi + Deoban Winter Trip (24–28 Dec 2026)`,
-      `Group: 6 लोग | Route: Delhi → Saharanpur → Vikasnagar → Kalsi → Chakrata (~320 km)`,
+      `Group: 5 लोग | Route: Delhi → Saharanpur → Vikasnagar → Kalsi → Chakrata (~320 km)`,
       `Day 0 (24 Dec Night): 9:30–10 PM Delhi departure`,
       `Day 1 (25 Dec): Chakrata Market + Chilmiri Neck Sunset`,
       `Day 2 (26 Dec): Lokhandi Snow Point + Deoban Forest`,
       `Day 3 (27 Dec): Tiger Falls → Return to Delhi by 28 Dec 3:50 AM`,
-      `Budget Estimate: ${formatINR(latestCkBudget.perPerson)}/person (${formatINR(latestCkBudget.total)} total for 6)`,
+      `Budget Estimate: ${formatINR(latestCkBudget.perPerson)}/person (${formatINR(latestCkBudget.total)} total for 5)`,
       `Google Maps: ${CHAKRATA.googleMapsUrl}`
     ].join("\n");
   }

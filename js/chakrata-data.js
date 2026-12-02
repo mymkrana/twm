@@ -104,7 +104,7 @@ window.TWM_CHAKRATA = {
       name: "Snow View Hotel",
       type: "Budget Hotel",
       location: "Main Chakrata Market",
-      rooms: "2 Triple Rooms ya 3 Double Rooms",
+      rooms: "2 Rooms (1 Triple + 1 Double)",
       price: "~₹1,800–₹2,500 / room / night (Indicative)",
       amenities: "Himalayan views, Wi-Fi, power backup, restaurant, parking, bonfire",
       linkText: "Search on MakeMyTrip ↗",
@@ -114,7 +114,7 @@ window.TWM_CHAKRATA = {
       name: "Aastha Homestay / Local Homestays",
       type: "Homestay (Best Budget)",
       location: "Chakrata Town / Near Market",
-      rooms: "2 Family / Triple Rooms (6 people)",
+      rooms: "2 Family / Triple Rooms (5 people)",
       price: "~₹1,200–₹2,000 / room / night (Indicative)",
       amenities: "Ghar jaisa Garhwali khana, warm hospitality, parking, lowest cost",
       linkText: "Search on eUttaranchal ↗",
@@ -145,29 +145,29 @@ window.TWM_CHAKRATA = {
     {
       option: "1. Delhi se Rented 6–7 Seater (Ertiga / Innova)",
       recommended: true,
-      roundTrip: "~₹14,000 (₹3,500/day × 4 days)",
+      roundTrip: "~₹13,000–₹14,000 (4 days all-incl. est.)",
       fuelToll: "Included (agar all-incl. quote ho) / ya +₹4k–5k extra",
       local: "Chakrata + Tiger Falls included (heavy snow me 4×4 extra)",
-      perPerson: "~₹2,333 / person",
-      verdict: "6 logon ke liye sabse comfortable, practical aur time-saving option."
+      perPerson: "~₹2,600–₹2,800 / person",
+      verdict: "5 logon ke liye sabse comfortable, practical aur time-saving option (extra legroom + luggage space)."
     },
     {
       option: "2. Bus / Train (Dehradun) + Local Taxi",
       recommended: false,
-      roundTrip: "~₹3,600–₹5,400 (6 logon ka bus/train)",
+      roundTrip: "~₹3,000–₹4,500 (5 logon ka bus/train)",
       fuelToll: "Taxi me included",
       local: "Dehradun–Chakrata + Local Taxi (~₹9,500–₹12,000)",
-      perPerson: "~₹2,200–₹2,900 / person",
+      perPerson: "~₹2,500–₹3,300 / person",
       verdict: "Transfers hectic hain aur 28 Dec 3:50 AM Delhi return catch karna mushkil hoga."
     },
     {
-      option: "3. Apni 7-Seater Gaadi (Own Car)",
+      option: "3. Apni Car (Own 5/7-Seater)",
       recommended: false,
       roundTrip: "Rental ₹0",
       fuelToll: "Fuel (~700 km: ₹5,500–₹7,000) + Tolls ₹1,000",
       local: "Included (heavy snow me Lokhandi 4×4 extra)",
-      perPerson: "~₹1,100–₹1,350 / person",
-      verdict: "Sabse sasta option! Sirf tab chunein jab experienced hill driver ho aur night driving na karni pade."
+      perPerson: "~₹1,300–₹1,600 / person",
+      verdict: "Sabse sasta option! 5 logon ke liye apni sedan/SUV bhi chal jayegi — sirf night hill driving avoid karein."
     }
   ],
   weatherInfo: [
@@ -185,7 +185,7 @@ window.TWM_CHAKRATA = {
     },
     {
       title: "Deoban Permit & Cantonment Rules",
-      text: "Deoban Forest check-post par local entry/permit verify karna zaroori hai. Chakrata ek military cantonment area hai — sabhi 6 Indian travellers apna original Aadhaar/Voter ID saath rakhein."
+      text: "Deoban Forest check-post par local entry/permit verify karna zaroori hai. Chakrata ek military cantonment area hai — sabhi 5 Indian travellers apna original Aadhaar/Voter ID saath rakhein."
     },
     {
       title: "Tiger Falls Walking Distance",

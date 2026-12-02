@@ -10,11 +10,11 @@ window.TWM_TRIP = {
   returnDate: "27 December 2026",
   returnTrainDeparture: "6:15 PM from Jammu Tawi (FIXED)",
   delhiArrival: "28 December 2026 at 3:50 AM",
-  groupSize: 6,
+  groupSize: 5,
   vehicle: "Private Rental Car — Maruti Ertiga",
   carRatePerDay: 3500,
   trainFareOneWay: 385,
-  budgetRange: "₹8,000–₹12,000 per person",
+  budgetRange: "₹5,000–₹6,000 per person",
   interests: "Snowfall, mountains, scenic views, sightseeing and photography"
 };
 
