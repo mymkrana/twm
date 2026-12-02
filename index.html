@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel With Manish — Delhi to Kashmir Winter Trip (24–28 Dec 2026)</title>
-  <meta name="description" content="Compare 3 clean Jammu &amp; Kashmir winter itineraries starting from Jammu Tawi for 6 travellers in a Maruti Ertiga (₹3,500/day all-inclusive)." />
-  <meta property="og:title" content="Travel With Manish — Jammu &amp; Kashmir Winter Plan" />
+  <title>Travel With Manish — Kashmir &amp; Chakrata Winter Trip Planner (24–28 Dec 2026)</title>
+  <meta name="description" content="Compare Delhi to Kashmir (3 plans) and Delhi to Chakrata + Lokhandi + Deoban winter group itineraries for 6 travellers in December 2026." />
+  <meta property="og:title" content="Travel With Manish — Kashmir &amp; Chakrata Winter Plans" />
   <meta property="og:image" content="assets/images/hero-kashmir.jpg" />
 
   <link rel="icon" type="image/png" href="assets/images/manish-avatar.png" />
@@ -16,242 +16,408 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Sticky Minimal Navbar -->
+  <!-- Sticky Header with Kashmir / Chakrata Destination Switcher -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="38" height="38" />
         <div class="brand-info">
           <span class="brand-name">Travel With Manish</span>
-          <span class="brand-sub">Delhi → Kashmir • Dec 2026</span>
+          <span class="brand-sub">Dec 2026 Group Planner</span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#plans">3 Plans</a>
-        <a href="#compare">Compare</a>
-        <a href="#budget">Budget (₹5k–6k)</a>
-        <a href="#share" class="nav-btn">Share Plan</a>
+      <!-- Destination Panel Switcher -->
+      <div class="dest-switcher" role="tablist" aria-label="Switch destination plan">
+        <button type="button" class="dest-btn active" role="tab" aria-selected="true" data-dest="kashmir">
+          🏔️ Kashmir
+        </button>
+        <button type="button" class="dest-btn" role="tab" aria-selected="false" data-dest="chakrata">
+          🌲 Chakrata
+        </button>
+      </div>
+
+      <nav class="nav-links" aria-label="Quick links">
+        <a href="#share" class="nav-btn" id="nav-share-jump">Share Plan</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="top">
-    <img src="assets/images/hero-kashmir.jpg" alt="Snow-covered Himalayan mountains in Kashmir" class="hero-bg" width="1600" height="900" />
-    <div class="hero-overlay" aria-hidden="true"></div>
+  <!-- =================================================================
+       PANEL 1: JAMMU & KASHMIR (3 PLANS)
+       ================================================================= -->
+  <div class="dest-panel active" id="panel-kashmir">
+    <section class="hero" id="top">
+      <img src="assets/images/hero-kashmir.jpg" alt="Snow-covered Himalayan mountains in Kashmir" class="hero-bg" width="1600" height="900" />
+      <div class="hero-overlay" aria-hidden="true"></div>
 
-    <div class="container hero-content">
-      <div class="hero-badge">Delhi → Jammu Tawi → Kashmir • 24–28 Dec 2026</div>
-      <h1>Choose Your Kashmir Winter Plan</h1>
-      <p>Click any of the 3 options below to see the exact day-by-day schedule, real highway map, and budget at a glance.</p>
-      <div class="hero-pills">
-        <span class="hero-pill">6 Travellers</span>
-        <span class="hero-pill">Maruti Ertiga • ₹3,500/day (All Incl.)</span>
-        <span class="hero-pill">Target: ₹5,000–₹6,000 / person</span>
-        <span class="hero-pill warn">Fixed Return Train: 27 Dec • 6:15 PM</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Main Interactive Planner (Overlaps Hero so 3 Photo Tabs are visible immediately!) -->
-  <main class="planner-wrap" id="plans">
-    <div class="container">
-      <!-- 3 Visual Photo Tabs -->
-      <div class="option-tabs" role="tablist" aria-label="Choose a travel option" id="option-tabs"></div>
-
-      <!-- Visual Delhi ↔ Jammu Train Timeline -->
-      <div class="train-track-card" aria-label="Fixed Delhi to Jammu train schedule">
-        <div class="train-track-label">
-          <span>Delhi ↔ Jammu Tawi Train Schedule (₹385 / person each way)</span>
-          <span style="color:var(--red);">Return train 6:15 PM is fixed — keep winter highway buffer</span>
-        </div>
-        <div class="train-steps">
-          <div class="train-step">
-            <span class="train-dot" aria-hidden="true"></span>
-            <div>
-              <div class="train-when">24 Dec • 10:10 PM</div>
-              <div class="train-place">Depart Delhi</div>
-              <div class="train-sub">Overnight Sleeper train</div>
-            </div>
-          </div>
-          <div class="train-step">
-            <span class="train-dot" aria-hidden="true"></span>
-            <div>
-              <div class="train-when">25 Dec • 7:30 AM</div>
-              <div class="train-place">Arrive Jammu Tawi</div>
-              <div class="train-sub">Maruti Ertiga starts ~8:00 AM</div>
-            </div>
-          </div>
-          <div class="train-step fixed">
-            <span class="train-dot" aria-hidden="true"></span>
-            <div>
-              <div class="train-when">27 Dec • 6:15 PM (FIXED)</div>
-              <div class="train-place">Return from Jammu Tawi</div>
-              <div class="train-sub">Reach station well in advance</div>
-            </div>
-          </div>
-          <div class="train-step">
-            <span class="train-dot" aria-hidden="true"></span>
-            <div>
-              <div class="train-when">28 Dec • 3:50 AM</div>
-              <div class="train-place">Arrive Delhi</div>
-              <div class="train-sub">Verify ticket confirmation</div>
-            </div>
-          </div>
+      <div class="container hero-content">
+        <div class="hero-badge">Delhi → Jammu Tawi → Kashmir • 24–28 Dec 2026</div>
+        <h1>Choose Your Kashmir Winter Plan</h1>
+        <p>Click any of the 3 options below to see the exact day-by-day schedule, real highway map, and budget at a glance.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">6 Travellers</span>
+          <span class="hero-pill">Maruti Ertiga • ₹3,500/day (All Incl.)</span>
+          <span class="hero-pill">Target: ₹5,000–₹6,000 / person</span>
+          <span class="hero-pill warn">Fixed Return Train: 27 Dec • 6:15 PM</span>
         </div>
       </div>
+    </section>
 
-      <!-- 2-Column Split: Left = Clean Day-Wise Itinerary, Right = Sticky Real Road Map -->
-      <div class="plan-stage" id="plan-stage" aria-live="polite"></div>
-    </div>
-  </main>
+    <main class="planner-wrap" id="plans">
+      <div class="container">
+        <div class="option-tabs" role="tablist" aria-label="Choose a Kashmir travel option" id="option-tabs"></div>
 
-  <!-- Quick Comparison Table -->
-  <section class="section section-white" id="compare">
-    <div class="container">
-      <div class="sec-head">
-        <h2>Quick Comparison</h2>
-        <p>Option 2 (Srinagar + Gulmarg) is recommended for snowfall; Option 1 has the least highway travel.</p>
-      </div>
-
-      <div class="table-card">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th>Compare</th>
-              <th>Option 1: Patnitop Circuit</th>
-              <th class="is-rec">★ Option 2: Srinagar &amp; Gulmarg</th>
-              <th>Option 3: Srinagar &amp; Pahalgam</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Destinations</td>
-              <td>Patnitop, Nathatop, Sanasar</td>
-              <td class="is-rec"><strong>Srinagar, Gulmarg</strong></td>
-              <td>Srinagar, Pahalgam</td>
-            </tr>
-            <tr>
-              <td>Snow Priority</td>
-              <td>Weather dependent</td>
-              <td class="is-rec"><strong>Strongest snow priority</strong></td>
-              <td>Weather dependent</td>
-            </tr>
-            <tr>
-              <td>Road Intensity</td>
-              <td>Low to Medium (Less Road Travel)</td>
-              <td class="is-rec">Medium</td>
-              <td>Medium to High</td>
-            </tr>
-            <tr>
-              <td>Approx. Distance</td>
-              <td>300–380 km</td>
-              <td class="is-rec">600–650 km</td>
-              <td>650–700 km</td>
-            </tr>
-            <tr>
-              <td>Overnight Stays</td>
-              <td>Patnitop + Jammu</td>
-              <td class="is-rec">Srinagar (2 Nights)</td>
-              <td>Srinagar (2 Nights)</td>
-            </tr>
-            <tr>
-              <td>Best For</td>
-              <td>Relaxed hill stations &amp; nature</td>
-              <td class="is-rec"><strong>Snow experience</strong></td>
-              <td>Valley &amp; river views</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Budget Calculator -->
-  <section class="section" id="budget">
-    <div class="container">
-      <div class="sec-head">
-        <h2>6-Person Budget Calculator</h2>
-        <p>Pre-filled for our <strong>₹5,000–₹6,000 per person</strong> target. Maruti Ertiga ₹3,500/day includes fuel, tolls &amp; parking.</p>
-      </div>
-
-      <div class="budget-grid">
-        <div class="budget-form-card">
-          <div class="field">
-            <label for="calc-travellers">Group Size <span>People</span></label>
-            <input type="number" id="calc-travellers" value="6" min="1" max="20" />
+        <!-- Visual Delhi ↔ Jammu Train Timeline -->
+        <div class="train-track-card" aria-label="Fixed Delhi to Jammu train schedule">
+          <div class="train-track-label">
+            <span>Delhi ↔ Jammu Tawi Train Schedule (₹385 / person each way)</span>
+            <span style="color:var(--red);">Return train 6:15 PM is fixed — keep winter highway buffer</span>
           </div>
-          <div class="field">
-            <label for="calc-days">Duration <span>Days</span></label>
-            <input type="number" id="calc-days" value="3" min="1" max="10" />
-          </div>
-          <div class="field">
-            <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>All Inclusive</span></label>
-            <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
-          </div>
-          <div class="field">
-            <label for="calc-train-fare">Train Fare (₹/person/way) <span>×2 Round Trip</span></label>
-            <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
-          </div>
-          <div class="field">
-            <label for="calc-hotel">Total Hotel (2 Nights) <span>For all 6</span></label>
-            <input type="number" id="calc-hotel" value="8000" min="0" step="500" />
-          </div>
-          <div class="field">
-            <label for="calc-food">Food (₹/person/day) <span>Editable</span></label>
-            <input type="number" id="calc-food" value="500" min="0" step="50" />
-          </div>
-          <div class="field full">
-            <label for="calc-activities">Optional Activities / Gondola / 4×4 (₹/person) <span>Leave 0 if none</span></label>
-            <input type="number" id="calc-activities" value="0" min="0" step="100" placeholder="0" />
+          <div class="train-steps">
+            <div class="train-step">
+              <span class="train-dot" aria-hidden="true"></span>
+              <div>
+                <div class="train-when">24 Dec • 10:10 PM</div>
+                <div class="train-place">Depart Delhi</div>
+                <div class="train-sub">Overnight Sleeper train</div>
+              </div>
+            </div>
+            <div class="train-step">
+              <span class="train-dot" aria-hidden="true"></span>
+              <div>
+                <div class="train-when">25 Dec • 7:30 AM</div>
+                <div class="train-place">Arrive Jammu Tawi</div>
+                <div class="train-sub">Maruti Ertiga starts ~8:00 AM</div>
+              </div>
+            </div>
+            <div class="train-step fixed">
+              <span class="train-dot" aria-hidden="true"></span>
+              <div>
+                <div class="train-when">27 Dec • 6:15 PM (FIXED)</div>
+                <div class="train-place">Return from Jammu Tawi</div>
+                <div class="train-sub">Reach station well in advance</div>
+              </div>
+            </div>
+            <div class="train-step">
+              <span class="train-dot" aria-hidden="true"></span>
+              <div>
+                <div class="train-when">28 Dec • 3:50 AM</div>
+                <div class="train-place">Arrive Delhi</div>
+                <div class="train-sub">Verify ticket confirmation</div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <aside class="budget-summary-card" aria-live="polite">
-          <div class="per-person-label">Estimated Cost Per Person</div>
-          <div class="per-person-price" id="out-per-person">₹5,353</div>
-          <div class="budget-badge" id="budget-status-pill">Within ₹5k–₹6k target ✓</div>
+        <!-- 2-Column Split: Left = Itinerary, Right = Sticky Road Map -->
+        <div class="plan-stage" id="plan-stage" aria-live="polite"></div>
+      </div>
+    </main>
 
-          <ul class="budget-rows">
-            <li><span>Maruti Ertiga (All Inclusive)</span><strong id="out-car">₹10,500</strong></li>
-            <li><span>Train Fare (Round Trip)</span><strong id="out-train">₹4,620</strong></li>
-            <li><span>Hotel (2 Nights Total)</span><strong id="out-hotel">₹8,000</strong></li>
-            <li><span>Food</span><strong id="out-food">₹9,000</strong></li>
-            <li><span>Optional Activities</span><strong id="out-activities">₹0</strong></li>
-            <li class="total"><span>Total Group Cost</span><strong id="out-total-group">₹32,120</strong></li>
-          </ul>
+    <!-- Quick Comparison Table -->
+    <section class="section section-white" id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Quick Comparison (Kashmir 3 Plans)</h2>
+          <p>Option 2 (Srinagar + Gulmarg) is recommended for snowfall; Option 1 has the least highway travel.</p>
+        </div>
+        <div class="table-card">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Compare</th>
+                <th>Option 1: Patnitop Circuit</th>
+                <th class="is-rec">★ Option 2: Srinagar &amp; Gulmarg</th>
+                <th>Option 3: Srinagar &amp; Pahalgam</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Destinations</td>
+                <td>Patnitop, Nathatop, Sanasar</td>
+                <td class="is-rec"><strong>Srinagar, Gulmarg</strong></td>
+                <td>Srinagar, Pahalgam</td>
+              </tr>
+              <tr>
+                <td>Snow Priority</td>
+                <td>Weather dependent</td>
+                <td class="is-rec"><strong>Strongest snow priority</strong></td>
+                <td>Weather dependent</td>
+              </tr>
+              <tr>
+                <td>Road Intensity</td>
+                <td>Low to Medium (Less Road Travel)</td>
+                <td class="is-rec">Medium</td>
+                <td>Medium to High</td>
+              </tr>
+              <tr>
+                <td>Approx. Distance</td>
+                <td>300–380 km</td>
+                <td class="is-rec">600–650 km</td>
+                <td>650–700 km</td>
+              </tr>
+              <tr>
+                <td>Overnight Stays</td>
+                <td>Patnitop + Jammu</td>
+                <td class="is-rec">Srinagar (2 Nights)</td>
+                <td>Srinagar (2 Nights)</td>
+              </tr>
+              <tr>
+                <td>Best For</td>
+                <td>Relaxed hill stations &amp; nature</td>
+                <td class="is-rec"><strong>Snow experience</strong></td>
+                <td>Valley &amp; river views</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-          <p class="budget-note">
-            Ertiga ₹3,500/day includes fuel, tolls &amp; parking as per your quote. Optional Gondola tickets or snow 4×4 beyond Tangmarg (if snowing) can be added above.
-          </p>
-        </aside>
+    <!-- Kashmir Budget Calculator -->
+    <section class="section" id="budget">
+      <div class="container">
+        <div class="sec-head">
+          <h2>6-Person Budget Calculator (Kashmir)</h2>
+          <p>Pre-filled for our <strong>₹5,000–₹6,000 per person</strong> target. Maruti Ertiga ₹3,500/day includes fuel, tolls &amp; parking.</p>
+        </div>
+
+        <div class="budget-grid">
+          <div class="budget-form-card">
+            <div class="field">
+              <label for="calc-travellers">Group Size <span>People</span></label>
+              <input type="number" id="calc-travellers" value="6" min="1" max="20" />
+            </div>
+            <div class="field">
+              <label for="calc-days">Duration <span>Days</span></label>
+              <input type="number" id="calc-days" value="3" min="1" max="10" />
+            </div>
+            <div class="field">
+              <label for="calc-car-rate">Maruti Ertiga (₹/day) <span>All Inclusive</span></label>
+              <input type="number" id="calc-car-rate" value="3500" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="calc-train-fare">Train Fare (₹/person/way) <span>×2 Round Trip</span></label>
+              <input type="number" id="calc-train-fare" value="385" min="0" step="10" />
+            </div>
+            <div class="field">
+              <label for="calc-hotel">Total Hotel (2 Nights) <span>For all 6</span></label>
+              <input type="number" id="calc-hotel" value="8000" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label for="calc-food">Food (₹/person/day) <span>Editable</span></label>
+              <input type="number" id="calc-food" value="500" min="0" step="50" />
+            </div>
+            <div class="field full">
+              <label for="calc-activities">Optional Activities / Gondola / 4×4 (₹/person) <span>Leave 0 if none</span></label>
+              <input type="number" id="calc-activities" value="0" min="0" step="100" placeholder="0" />
+            </div>
+          </div>
+
+          <aside class="budget-summary-card" aria-live="polite">
+            <div class="per-person-label">Estimated Cost Per Person</div>
+            <div class="per-person-price" id="out-per-person">₹5,353</div>
+            <div class="budget-badge" id="budget-status-pill">Within ₹5k–₹6k target ✓</div>
+
+            <ul class="budget-rows">
+              <li><span>Maruti Ertiga (All Inclusive)</span><strong id="out-car">₹10,500</strong></li>
+              <li><span>Train Fare (Round Trip)</span><strong id="out-train">₹4,620</strong></li>
+              <li><span>Hotel (2 Nights Total)</span><strong id="out-hotel">₹8,000</strong></li>
+              <li><span>Food</span><strong id="out-food">₹9,000</strong></li>
+              <li><span>Optional Activities</span><strong id="out-activities">₹0</strong></li>
+              <li class="total"><span>Total Group Cost</span><strong id="out-total-group">₹32,120</strong></li>
+            </ul>
+
+            <p class="budget-note">
+              Ertiga ₹3,500/day includes fuel, tolls &amp; parking as per your quote. Optional Gondola tickets or snow 4×4 beyond Tangmarg (if snowing) can be added above.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kashmir Share Bar -->
+    <section class="section" style="padding-top:0;" id="share">
+      <div class="container">
+        <div class="share-card">
+          <div class="share-host">
+            <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="54" height="54" />
+            <div>
+              <h3 id="cta-selected-title">Selected: Option 2 — Srinagar &amp; Gulmarg</h3>
+              <p id="cta-selected-meta">25–27 Dec 2026 • Share this plan with the group</p>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn-clean btn-primary" id="btn-whatsapp-share">Share on WhatsApp ↗</button>
+            <button type="button" class="btn-clean" id="btn-copy-summary">Copy Summary</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =================================================================
+       PANEL 2: CHAKRATA + LOKHANDI + DEOBAN (UTTARAKHAND)
+       ================================================================= -->
+  <div class="dest-panel" id="panel-chakrata">
+    <section class="hero">
+      <img src="assets/images/chakrata-hero.jpg" alt="Deodar forests and winter peaks of Chakrata and Deoban in Uttarakhand" class="hero-bg" width="1400" height="787" />
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">Delhi NCR → Chakrata • Lokhandi • Deoban • 24–28 Dec 2026</div>
+        <h1>Chakrata + Lokhandi + Deoban</h1>
+        <p>4 din ka peaceful Uttarakhand winter road trip — ghane deodar jungle, Lokhandi snow point, Tiger Falls aur ₹6,000/person ke andar complete group plan.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">6 लोग (Group)</span>
+          <span class="hero-pill">Total Budget: ₹36,000 (₹6,000/person)</span>
+          <span class="hero-pill">~320 km • ~7.5–8.5 hrs one-way</span>
+          <span class="hero-pill warn">Delhi Return: 28 Dec • 3:50 AM</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="planner-wrap" style="margin-top:-48px;">
+      <div class="container">
+        <!-- Journey Timeline Strip -->
+        <div class="train-track-card" id="chakrata-journey-strip"></div>
+
+        <!-- 2-Column Split: Left = 4-Day Hindi/Hinglish Itinerary, Right = Sticky Real Road Map -->
+        <div class="plan-stage" id="chakrata-stage"></div>
       </div>
     </div>
-  </section>
 
-  <!-- Share Bar -->
-  <section class="section" style="padding-top:0;" id="share">
-    <div class="container">
-      <div class="share-card">
-        <div class="share-host">
-          <img src="assets/images/manish-avatar.png" alt="Manish — Travel With Manish" width="54" height="54" />
+    <!-- Sightseeing Places with Images -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Key Sightseeing Places (Chakrata Circuit)</h2>
+          <p>Teeno sightseeing days ke main spots — relaxed pace ke saath taaki koi din hectic na ho.</p>
+        </div>
+        <div class="places-grid" id="chakrata-places"></div>
+      </div>
+    </section>
+
+    <!-- Hotel & Homestay Comparison -->
+    <section class="section">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Hotel, Homestay &amp; Camping Comparison (6 लोगों के लिए)</h2>
+          <p>Real Chakrata stays — Christmas week (25–27 Dec) ke live rates booking link par verify karein (niche diye prices indicative hain).</p>
+        </div>
+        <div class="table-card" id="chakrata-hotels-table"></div>
+      </div>
+    </section>
+
+    <!-- Transportation Comparison -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Transportation Comparison (Delhi ↔ Chakrata)</h2>
+          <p>6 logon ke liye teenon options ka real comparison — cost, comfort aur 28 Dec 3:50 AM return ke hisaab se.</p>
+        </div>
+        <div class="table-card" id="chakrata-transport-table"></div>
+      </div>
+    </section>
+
+    <!-- Complete ₹36,000 Group Budget Calculator -->
+    <section class="section" id="chakrata-budget">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Complete Group Budget (₹36,000 / ₹6,000 प्रति व्यक्ति)</h2>
+          <p>Har expense editable hai — sabhi costs estimated hain (actual prices Christmas week availability par depend karenge).</p>
+        </div>
+
+        <div class="budget-grid">
+          <div class="budget-form-card">
+            <div class="field">
+              <label for="ck-onward">Delhi → Chakrata Transport <span>Group</span></label>
+              <input type="number" id="ck-onward" value="7000" min="0" step="250" />
+            </div>
+            <div class="field">
+              <label for="ck-return">Return Journey (Chakrata → Delhi) <span>Group</span></label>
+              <input type="number" id="ck-return" value="7000" min="0" step="250" />
+            </div>
+            <div class="field">
+              <label for="ck-hotel">Hotel / Homestay (2 Nights) <span>6 People</span></label>
+              <input type="number" id="ck-hotel" value="8000" min="0" step="500" />
+            </div>
+            <div class="field">
+              <label for="ck-food">Breakfast, Lunch &amp; Dinner (Total) <span>3 Days • 6 People</span></label>
+              <input type="number" id="ck-food" value="8100" min="0" step="300" />
+            </div>
+            <div class="field">
+              <label for="ck-local">Lokhandi + Deoban Local / 4×4 Buffer <span>Optional</span></label>
+              <input type="number" id="ck-local" value="1500" min="0" step="250" />
+            </div>
+            <div class="field">
+              <label for="ck-entry">Tiger Falls / Entry / Parking / Permit <span>Est.</span></label>
+              <input type="number" id="ck-entry" value="900" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="ck-misc">Miscellaneous Expenses <span>Tea/Snacks</span></label>
+              <input type="number" id="ck-misc" value="1500" min="0" step="100" />
+            </div>
+            <div class="field">
+              <label for="ck-emergency">Emergency Fund <span>Safety Buffer</span></label>
+              <input type="number" id="ck-emergency" value="2000" min="0" step="250" />
+            </div>
+          </div>
+
+          <aside class="budget-summary-card" aria-live="polite">
+            <div class="per-person-label">Chakrata Cost Per Person (6 लोग)</div>
+            <div class="per-person-price" id="ck-out-pp">₹6,000</div>
+            <div class="budget-badge" id="ck-status">Within ₹36,000 (₹6k/person) Budget ✓</div>
+
+            <ul class="budget-rows">
+              <li><span>Delhi ↔ Chakrata Transport</span><strong id="ck-out-trans">₹14,000</strong></li>
+              <li><span>Hotel / Homestay (2 Nights)</span><strong id="ck-out-hotel">₹8,000</strong></li>
+              <li><span>Meals (B/L/D • 3 Days)</span><strong id="ck-out-food">₹8,100</strong></li>
+              <li><span>Lokhandi + Deoban Local/4×4</span><strong id="ck-out-local">₹1,500</strong></li>
+              <li><span>Tiger Falls / Entry / Parking</span><strong id="ck-out-entry">₹900</strong></li>
+              <li><span>Misc + Emergency Fund</span><strong id="ck-out-misc">₹3,500</strong></li>
+              <li class="total"><span>Total Group Cost</span><strong id="ck-out-total">₹36,000</strong></li>
+            </ul>
+
+            <p class="budget-note">
+              <strong>Paise kaise bachayein:</strong> Apni 7-seater car se ~₹6,000–₹7,000 bachte hain, ya homestay (2 triple rooms ~₹6,000) + shared meals se per person ₹4,800–₹5,200 me trip ho sakti hai.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather, Snowfall & Road Safety Info -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Weather, Snowfall Possibility &amp; Important Travel Info</h2>
+          <p>24–28 December ke liye realistic winter conditions, permit rules aur safe driving guidelines.</p>
+        </div>
+        <div class="weather-grid" id="chakrata-weather-grid"></div>
+
+        <!-- Final Recommended Plan Box -->
+        <div class="rec-verdict-box">
           <div>
-            <h3 id="cta-selected-title">Selected: Option 2 — Srinagar &amp; Gulmarg</h3>
-            <p id="cta-selected-meta">25–27 Dec 2026 • Share this plan with the group</p>
+            <span class="opt-tag gold">★ FINAL RECOMMENDED CHAKRATA PLAN</span>
+            <h3>Rented Ertiga + Chakrata Homestay/Snow View Hotel</h3>
+            <p>
+              24 Dec raat 9:30–10 PM Delhi se niklein → Kalsi subah ujaale me pahuchkar Chakrata climb karein → Day 1 Chilmiri Neck sunset, Day 2 Lokhandi + Deoban, Day 3 Tiger Falls karke 4:30 PM se pehle nikal jaayein taaki 28 Dec 3:50 AM tak aaram se Delhi pahuch sakein.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-clean" style="background:#f59e0b; border-color:#f59e0b; color:#0f172a;" id="btn-ck-whatsapp">Share on WhatsApp ↗</button>
+            <button type="button" class="btn-clean" id="btn-ck-copy">Copy Plan</button>
           </div>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:10px;">
-          <button type="button" class="btn-clean btn-primary" id="btn-whatsapp-share">Share on WhatsApp ↗</button>
-          <button type="button" class="btn-clean" id="btn-copy-summary">Copy Summary</button>
-        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <footer class="footer">
     <div class="container">
-      <strong>Travel With Manish</strong> • Delhi → Jammu &amp; Kashmir Group Trip (Dec 2026) • All road timings &amp; winter access are approximate and weather-dependent.
+      <strong>Travel With Manish</strong> • Kashmir &amp; Chakrata Winter Group Planner (Dec 2026) • All distances, weather forecasts &amp; indicative prices should be verified before travel.
     </div>
   </footer>
 
@@ -260,6 +426,8 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="js/routes-data.js"></script>
   <script src="js/itineraries-data.js"></script>
+  <script src="js/chakrata-route.js"></script>
+  <script src="js/chakrata-data.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

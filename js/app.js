@@ -1,17 +1,25 @@
-// Travel With Manish — First-Glance Visual Tabbed Itinerary & Sticky Map
+// Travel With Manish — Dual-Destination Planner (Kashmir + Chakrata)
 (function () {
   "use strict";
 
   const PLANS = window.TWM_PLANS || [];
   const ROUTES = window.TWM_ROUTES || {};
+  const CHAKRATA = window.TWM_CHAKRATA || null;
+  const CHAKRATA_ROUTE = window.TWM_CHAKRATA_ROUTE || null;
   const STORAGE_KEY = "twm_custom_timings_v3";
 
-  let activePlanId = "option2"; // Recommended option active by default
+  let activeDest = "kashmir"; // "kashmir" | "chakrata"
+  let activePlanId = "option2";
   let editTimings = false;
   let customTimings = loadTimings();
-  let mapInstance = null;
-  let mapLayer = null;
+
+  let kashmirMap = null;
+  let kashmirLayer = null;
+  let chakrataMap = null;
+  let chakrataRendered = false;
+
   let latestBudget = { perPerson: 5353, total: 32120, travellers: 6 };
+  let latestCkBudget = { perPerson: 6000, total: 36000 };
 
   const FLOW_STOPS = {
     option1: ["Jammu Tawi", "Patnitop", "Nathatop", "Sanasar Lake", "Jammu Tawi (6:15 PM)"],
@@ -42,7 +50,49 @@
     showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
   }
 
-  // ==================== 1. PHOTO OPTION TABS ====================
+  function readNum(id, minVal = 0) {
+    const raw = document.getElementById(id)?.value;
+    if (raw === "" || raw === undefined || raw === null) return minVal;
+    const v = parseFloat(raw);
+    return Number.isFinite(v) && v >= minVal ? v : minVal;
+  }
+
+  // ==================== HEADER DESTINATION SWITCHER ====================
+  function switchDestination(dest) {
+    activeDest = dest === "chakrata" ? "chakrata" : "kashmir";
+
+    document.querySelectorAll(".dest-btn").forEach((btn) => {
+      const isMatch = btn.getAttribute("data-dest") === activeDest;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+
+    document.getElementById("panel-kashmir")?.classList.toggle("active", activeDest === "kashmir");
+    document.getElementById("panel-chakrata")?.classList.toggle("active", activeDest === "chakrata");
+
+    const shareLink = document.getElementById("nav-share-jump");
+    if (shareLink) {
+      shareLink.setAttribute("href", activeDest === "chakrata" ? "#chakrata-budget" : "#share");
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (activeDest === "chakrata") {
+      if (!chakrataRendered) {
+        renderChakrataPanel();
+        chakrataRendered = true;
+      }
+      setTimeout(() => {
+        if (chakrataMap) chakrataMap.invalidateSize();
+      }, 150);
+    } else {
+      setTimeout(() => {
+        if (kashmirMap) kashmirMap.invalidateSize();
+      }, 150);
+    }
+  }
+
+  // ==================== KASHMIR: PHOTO TABS & STAGE ====================
   function renderTabs() {
     const container = document.getElementById("option-tabs");
     if (!container) return;
@@ -82,25 +132,23 @@
         if (id === activePlanId) return;
         activePlanId = id;
         renderTabs();
-        renderStage();
-        updateShareBar();
+        renderKashmirStage();
+        updateKashmirShareBar();
       });
     });
   }
 
-  // ==================== 2. 2-COLUMN SPLIT STAGE ====================
-  function renderStage() {
+  function renderKashmirStage() {
     const stage = document.getElementById("plan-stage");
     const plan = PLANS.find((p) => p.id === activePlanId);
     if (!stage || !plan) return;
 
-    if (mapInstance) {
-      mapInstance.remove();
-      mapInstance = null;
-      mapLayer = null;
+    if (kashmirMap) {
+      kashmirMap.remove();
+      kashmirMap = null;
+      kashmirLayer = null;
     }
 
-    // Visual route flow chips
     const flowNodes = (FLOW_STOPS[plan.id] || [])
       .map((name, idx, arr) => {
         const isEdge = idx === 0 || idx === arr.length - 1;
@@ -109,7 +157,6 @@
       })
       .join("");
 
-    // Clean Day-by-Day Cards
     const daysHtml = plan.days
       .map((day, dIdx) => {
         const rowsHtml = day.schedule
@@ -145,22 +192,13 @@
       })
       .join("");
 
-    // Compact legs list for right card
     const legsHtml = plan.routeOverview
-      .map(
-        (leg) => `
-        <li>
-          <span>${leg.from} → ${leg.to}</span>
-          <strong>${leg.approxKm}</strong>
-        </li>
-      `
-      )
+      .map((leg) => `<li><span>${leg.from} → ${leg.to}</span><strong>${leg.approxKm}</strong></li>`)
       .join("");
 
     const notesHtml = plan.importantNotes.map((n) => `<li>${n}</li>`).join("");
 
     stage.innerHTML = `
-      <!-- LEFT COLUMN: Visual Banner + Route Flow + Scannable 3-Day Schedule -->
       <article class="itinerary-card">
         <div class="stage-banner">
           <img src="${plan.image}" alt="${plan.imageAlt}" width="1000" height="562" />
@@ -173,9 +211,7 @@
           </div>
         </div>
 
-        <div class="route-flow" aria-label="Route sequence">
-          ${flowNodes}
-        </div>
+        <div class="route-flow" aria-label="Route sequence">${flowNodes}</div>
 
         <div class="days-wrapper">
           <div class="days-header-bar">
@@ -184,50 +220,26 @@
               <button type="button" class="btn-clean" id="btn-edit-timings">
                 ${editTimings ? "Done Editing ✓" : "Edit Timings"}
               </button>
-              ${
-                Object.keys(customTimings).length
-                  ? `<button type="button" class="btn-clean" id="btn-reset-timings">Reset</button>`
-                  : ""
-              }
+              ${Object.keys(customTimings).length ? `<button type="button" class="btn-clean" id="btn-reset-timings">Reset</button>` : ""}
             </div>
           </div>
-
           ${daysHtml}
         </div>
       </article>
 
-      <!-- RIGHT COLUMN: Sticky Real Road Map + Quick Stats + Notes -->
       <aside class="map-sticky-card">
-        <div class="map-box-wrap">
-          <div id="route-map" aria-label="Road route map for ${plan.shortName}"></div>
-        </div>
-
+        <div class="map-box-wrap"><div id="route-map" aria-label="Road route map"></div></div>
         <div class="map-card-body">
           <div class="quick-stats">
-            <div class="q-stat">
-              <span class="q-stat-k">Total Road Distance</span>
-              <span class="q-stat-v">${plan.distance}</span>
-            </div>
-            <div class="q-stat">
-              <span class="q-stat-k">Snow Priority</span>
-              <span class="q-stat-v">${plan.snowIndicator}</span>
-            </div>
-            <div class="q-stat">
-              <span class="q-stat-k">Overnight Stays</span>
-              <span class="q-stat-v">${plan.stays}</span>
-            </div>
-            <div class="q-stat">
-              <span class="q-stat-k">Road Intensity</span>
-              <span class="q-stat-v">${plan.intensity}</span>
-            </div>
+            <div class="q-stat"><span class="q-stat-k">Total Road Distance</span><span class="q-stat-v">${plan.distance}</span></div>
+            <div class="q-stat"><span class="q-stat-k">Snow Priority</span><span class="q-stat-v">${plan.snowIndicator}</span></div>
+            <div class="q-stat"><span class="q-stat-k">Overnight Stays</span><span class="q-stat-v">${plan.stays}</span></div>
+            <div class="q-stat"><span class="q-stat-k">Road Intensity</span><span class="q-stat-v">${plan.intensity}</span></div>
           </div>
-
           <ul class="legs-compact">${legsHtml}</ul>
-
           <a href="${plan.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-clean btn-primary" style="width:100%;">
             Open Full Route in Google Maps ↗
           </a>
-
           <div class="notes-compact">
             <h4>December Notes (${plan.number})</h4>
             <ul>${notesHtml}</ul>
@@ -236,16 +248,15 @@
       </aside>
     `;
 
-    // Wire timing controls
     document.getElementById("btn-edit-timings")?.addEventListener("click", () => {
       editTimings = !editTimings;
-      renderStage();
+      renderKashmirStage();
     });
 
     document.getElementById("btn-reset-timings")?.addEventListener("click", () => {
       customTimings = {};
       saveTimings();
-      renderStage();
+      renderKashmirStage();
       showToast("Timings reset to defaults.");
     });
 
@@ -256,22 +267,21 @@
       });
     });
 
-    renderMap(plan);
+    renderKashmirMap(plan);
   }
 
-  function renderMap(plan) {
+  function renderKashmirMap(plan) {
     const mapEl = document.getElementById("route-map");
     const routeData = ROUTES[plan.id];
     if (!mapEl || !routeData || typeof L === "undefined") return;
 
-    mapInstance = L.map("route-map", { scrollWheelZoom: false }).setView([33.45, 74.95], 8);
-
+    kashmirMap = L.map("route-map", { scrollWheelZoom: false }).setView([33.45, 74.95], 8);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap • OSRM"
-    }).addTo(mapInstance);
+    }).addTo(kashmirMap);
 
-    mapLayer = L.layerGroup().addTo(mapInstance);
+    kashmirLayer = L.layerGroup().addTo(kashmirMap);
 
     if (Array.isArray(routeData.roadPath) && routeData.roadPath.length > 1) {
       const line = L.polyline(routeData.roadPath, {
@@ -279,8 +289,8 @@
         weight: 4,
         opacity: 0.95,
         lineJoin: "round"
-      }).addTo(mapLayer);
-      mapInstance.fitBounds(line.getBounds(), { padding: [26, 26] });
+      }).addTo(kashmirLayer);
+      kashmirMap.fitBounds(line.getBounds(), { padding: [26, 26] });
     }
 
     const seen = new Set();
@@ -300,26 +310,19 @@
 
       L.marker([stop.lat, stop.lng], { icon })
         .bindPopup(`<strong>${stop.name}</strong><br/><small>${stop.day}</small>`)
-        .addTo(mapLayer);
+        .addTo(kashmirLayer);
     });
   }
 
-  // ==================== 3. BUDGET CALCULATOR ====================
-  function updateBudget() {
-    const val = (id, minVal = 0) => {
-      const raw = document.getElementById(id)?.value;
-      if (raw === "" || raw === undefined || raw === null) return minVal;
-      const v = parseFloat(raw);
-      return Number.isFinite(v) && v >= minVal ? v : minVal;
-    };
-
-    const travellers = Math.max(1, Math.round(val("calc-travellers", 1)));
-    const days = Math.max(1, val("calc-days", 1));
-    const carRate = val("calc-car-rate", 0);
-    const trainOneWay = val("calc-train-fare", 0);
-    const hotel = val("calc-hotel", 0);
-    const foodPerDay = val("calc-food", 0);
-    const activitiesPerPerson = val("calc-activities", 0);
+  // ==================== KASHMIR BUDGET ====================
+  function updateKashmirBudget() {
+    const travellers = Math.max(1, Math.round(readNum("calc-travellers", 1)));
+    const days = Math.max(1, readNum("calc-days", 1));
+    const carRate = readNum("calc-car-rate", 0);
+    const trainOneWay = readNum("calc-train-fare", 0);
+    const hotel = readNum("calc-hotel", 0);
+    const foodPerDay = readNum("calc-food", 0);
+    const activitiesPerPerson = readNum("calc-activities", 0);
 
     const totalCar = carRate * days;
     const totalTrain = trainOneWay * 2 * travellers;
@@ -330,11 +333,7 @@
 
     latestBudget = { perPerson, total: totalGroup, travellers };
 
-    const set = (id, txt) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = txt;
-    };
-
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
     set("out-car", formatINR(totalCar));
     set("out-train", formatINR(totalTrain));
     set("out-hotel", formatINR(hotel));
@@ -351,11 +350,10 @@
           : `Above ₹6k target — adjust hotel/food/activities`;
     }
 
-    updateShareBar();
+    updateKashmirShareBar();
   }
 
-  // ==================== 4. SHARE ====================
-  function updateShareBar() {
+  function updateKashmirShareBar() {
     const plan = PLANS.find((p) => p.id === activePlanId) || PLANS[1];
     const titleEl = document.getElementById("cta-selected-title");
     const metaEl = document.getElementById("cta-selected-meta");
@@ -365,7 +363,7 @@
     }
   }
 
-  function buildShareText() {
+  function buildKashmirShareText() {
     const plan = PLANS.find((p) => p.id === activePlanId) || PLANS[1];
     return [
       `Travel With Manish — Kashmir Winter Trip (24–28 Dec 2026)`,
@@ -378,39 +376,340 @@
     ].join("\n");
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    renderTabs();
-    renderStage();
+  // ==================== CHAKRATA PANEL RENDERER ====================
+  function renderChakrataPanel() {
+    if (!CHAKRATA) return;
 
-    [
-      "calc-travellers",
-      "calc-days",
-      "calc-car-rate",
-      "calc-train-fare",
-      "calc-hotel",
-      "calc-food",
-      "calc-activities"
-    ].forEach((id) => {
+    // 1. Journey Strip
+    const strip = document.getElementById("chakrata-journey-strip");
+    if (strip) {
+      strip.innerHTML = `
+        <div class="train-track-label">
+          <span>Delhi NCR ↔ Chakrata Road Schedule (Route: Saharanpur → Vikasnagar → Kalsi → Chakrata)</span>
+          <span style="color:var(--red);">Raat me pahadi driving avoid karein — Kalsi ghat ujaale me paar karein</span>
+        </div>
+        <div class="train-steps">
+          ${CHAKRATA.journeyStrip.map((s) => `
+            <div class="train-step ${s.fixed ? "fixed" : ""}">
+              <span class="train-dot" aria-hidden="true"></span>
+              <div>
+                <div class="train-when">${s.when}</div>
+                <div class="train-place">${s.place}</div>
+                <div class="train-sub">${s.note}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // 2. Split Stage: Itinerary + Sticky Road Map
+    const stage = document.getElementById("chakrata-stage");
+    if (stage) {
+      const flowHtml = CHAKRATA.routeFlow
+        .map((n, idx, arr) => {
+          const isEdge = idx === 0 || idx === arr.length - 1;
+          const chip = `<span class="flow-node ${isEdge ? "start" : ""}">${n}</span>`;
+          return idx < arr.length - 1 ? chip + `<span class="flow-arrow">→</span>` : chip;
+        })
+        .join("");
+
+      const daysHtml = CHAKRATA.days.map((day) => `
+        <div class="day-block">
+          <div class="day-block-head">
+            <div class="day-badge"><span>${day.dayLabel}</span> ${day.date}</div>
+            <div class="day-route-pill">${day.route}</div>
+          </div>
+          <ul class="schedule-rows">
+            ${day.schedule.map((item) => `
+              <li class="${item.fixed ? "is-fixed" : ""}">
+                <span class="sched-time-chip">${item.time}</span>
+                <div class="sched-desc">
+                  ${item.activity}
+                  <small>${item.fixed ? "Important" : "Approx."}</small>
+                </div>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      const legsHtml = CHAKRATA.legs
+        .map((l) => `<li><span>${l.from} → ${l.to}</span><strong>${l.km}</strong></li>`)
+        .join("");
+
+      stage.innerHTML = `
+        <article class="itinerary-card">
+          <div class="stage-banner">
+            <img src="assets/images/chakrata-lokhandi.jpg" alt="Lokhandi Snow Point near Chakrata" width="1000" height="562" />
+            <div class="stage-banner-scrim">
+              <span class="opt-tag gold" style="align-self:flex-start;">Uttarakhand Winter Plan • 6 लोग</span>
+              <h2>${CHAKRATA.title}</h2>
+              <p>${CHAKRATA.subtitle}</p>
+            </div>
+          </div>
+          <div class="route-flow">${flowHtml}</div>
+          <div class="days-wrapper">
+            <div class="days-header-bar">
+              <h3>Day-by-Day Detailed Itinerary (Hindi / Hinglish)</h3>
+            </div>
+            ${daysHtml}
+          </div>
+        </article>
+
+        <aside class="map-sticky-card">
+          <div class="map-box-wrap"><div id="chakrata-map" aria-label="Chakrata route map"></div></div>
+          <div class="map-card-body">
+            <div class="quick-stats">
+              <div class="q-stat"><span class="q-stat-k">One-Way Distance</span><span class="q-stat-v">~315–330 km</span></div>
+              <div class="q-stat"><span class="q-stat-k">One-Way Drive</span><span class="q-stat-v">~7.5–8.5 hrs</span></div>
+              <div class="q-stat"><span class="q-stat-k">Overnight Stays</span><span class="q-stat-v">Chakrata (2 Nights)</span></div>
+              <div class="q-stat"><span class="q-stat-k">Target Budget</span><span class="q-stat-v">₹6,000 / person</span></div>
+            </div>
+            <ul class="legs-compact">${legsHtml}</ul>
+            <a href="${CHAKRATA.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="btn-clean btn-primary" style="width:100%;">
+              Open Chakrata Route in Google Maps ↗
+            </a>
+            <div class="notes-compact">
+              <h4>Quick Safety Reminders</h4>
+              <ul>
+                <li>Snowfall guaranteed nahi hai — Lokhandi/Deoban weather forecast 3 din pehle check karein.</li>
+                <li>Deoban entry ke liye forest check-post verification aur original ID zaroori hai.</li>
+                <li>Heavy snow hone par Chakrata–Lokhandi road par local 4×4 taxi lag sakti hai.</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      `;
+
+      renderChakrataMap();
+    }
+
+    // 3. Sightseeing Places
+    const placesEl = document.getElementById("chakrata-places");
+    if (placesEl) {
+      placesEl.innerHTML = CHAKRATA.places.map((pl) => `
+        <article class="place-card">
+          <img src="${pl.img}" alt="${pl.name}" loading="lazy" width="1000" height="562" />
+          <div class="place-card-body">
+            <span class="opt-tag teal">${pl.tag}</span>
+            <h3>${pl.name}</h3>
+            <p>${pl.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // 4. Hotels Table
+    const hotelsEl = document.getElementById("chakrata-hotels-table");
+    if (hotelsEl) {
+      hotelsEl.innerHTML = `
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Property &amp; Type</th>
+              <th>Location</th>
+              <th>6 लोगों के लिए Rooms</th>
+              <th>Indicative Rate</th>
+              <th>Amenities &amp; Booking</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${CHAKRATA.hotels.map((h) => `
+              <tr>
+                <td><strong>${h.name}</strong><br/><span class="opt-tag teal">${h.type}</span></td>
+                <td>${h.location}</td>
+                <td>${h.rooms}</td>
+                <td>${h.price}</td>
+                <td>
+                  <div style="margin-bottom:6px;">${h.amenities}</div>
+                  <a href="${h.linkUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:700; text-decoration:underline;">${h.linkText}</a>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // 5. Transport Table
+    const transEl = document.getElementById("chakrata-transport-table");
+    if (transEl) {
+      transEl.innerHTML = `
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Transport Option</th>
+              <th>Round-Trip Cost</th>
+              <th>Fuel / Toll / Local</th>
+              <th>Per Person</th>
+              <th>Recommendation</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${CHAKRATA.transport.map((t) => `
+              <tr>
+                <td class="${t.recommended ? "is-rec" : ""}">
+                  <strong>${t.option}</strong>
+                  ${t.recommended ? `<br/><span class="opt-tag gold">★ Recommended</span>` : ""}
+                </td>
+                <td class="${t.recommended ? "is-rec" : ""}">${t.roundTrip}</td>
+                <td class="${t.recommended ? "is-rec" : ""}">${t.fuelToll}<br/><small style="color:var(--ink-3);">${t.local}</small></td>
+                <td class="${t.recommended ? "is-rec" : ""}"><strong>${t.perPerson}</strong></td>
+                <td class="${t.recommended ? "is-rec" : ""}">${t.verdict}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // 6. Weather & Travel Info Cards
+    const weatherEl = document.getElementById("chakrata-weather-grid");
+    if (weatherEl) {
+      weatherEl.innerHTML = CHAKRATA.weatherInfo.map((w) => `
+        <article class="weather-card">
+          <h3>${w.title}</h3>
+          <p>${w.text}</p>
+        </article>
+      `).join("");
+    }
+  }
+
+  function renderChakrataMap() {
+    const mapEl = document.getElementById("chakrata-map");
+    if (!mapEl || !CHAKRATA_ROUTE || typeof L === "undefined") return;
+
+    chakrataMap = L.map("chakrata-map", { scrollWheelZoom: false }).setView([29.8, 77.6], 7);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap • OSRM"
+    }).addTo(chakrataMap);
+
+    const group = L.layerGroup().addTo(chakrataMap);
+
+    if (Array.isArray(CHAKRATA_ROUTE.roadPath) && CHAKRATA_ROUTE.roadPath.length > 1) {
+      const line = L.polyline(CHAKRATA_ROUTE.roadPath, {
+        color: "#0f766e",
+        weight: 4,
+        opacity: 0.95,
+        lineJoin: "round"
+      }).addTo(group);
+      chakrataMap.fitBounds(line.getBounds(), { padding: [26, 26] });
+    }
+
+    CHAKRATA_ROUTE.stops.forEach((stop, idx) => {
+      const isStart = idx === 0;
+      const icon = L.divIcon({
+        className: "",
+        html: `<div class="twm-pin ${isStart ? "start" : ""}">${isStart ? "S" : idx}</div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13]
+      });
+
+      L.marker([stop.lat, stop.lng], { icon })
+        .bindPopup(`<strong>${stop.name}</strong><br/><small>${stop.day} — ${stop.note}</small>`)
+        .addTo(group);
+    });
+  }
+
+  function updateChakrataBudget() {
+    const onward = readNum("ck-onward", 0);
+    const ret = readNum("ck-return", 0);
+    const hotel = readNum("ck-hotel", 0);
+    const food = readNum("ck-food", 0);
+    const local = readNum("ck-local", 0);
+    const entry = readNum("ck-entry", 0);
+    const misc = readNum("ck-misc", 0);
+    const emergency = readNum("ck-emergency", 0);
+
+    const trans = onward + ret;
+    const miscTotal = misc + emergency;
+    const total = trans + hotel + food + local + entry + miscTotal;
+    const pp = total / 6;
+
+    latestCkBudget = { perPerson: pp, total };
+
+    const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+    set("ck-out-trans", formatINR(trans));
+    set("ck-out-hotel", formatINR(hotel));
+    set("ck-out-food", formatINR(food));
+    set("ck-out-local", formatINR(local));
+    set("ck-out-entry", formatINR(entry));
+    set("ck-out-misc", formatINR(miscTotal));
+    set("ck-out-total", formatINR(total));
+    set("ck-out-pp", formatINR(pp));
+
+    const status = document.getElementById("ck-status");
+    if (status) {
+      status.textContent =
+        total <= 36000
+          ? `Within ₹36,000 (₹6,000/person) Budget ✓`
+          : `₹${Math.round(total - 36000).toLocaleString("en-IN")} over ₹36,000 — adjust hotel/transport`;
+    }
+  }
+
+  function buildChakrataShareText() {
+    return [
+      `Travel With Manish — Chakrata + Lokhandi + Deoban Winter Trip (24–28 Dec 2026)`,
+      `Group: 6 लोग | Route: Delhi → Saharanpur → Vikasnagar → Kalsi → Chakrata (~320 km)`,
+      `Day 0 (24 Dec Night): 9:30–10 PM Delhi departure`,
+      `Day 1 (25 Dec): Chakrata Market + Chilmiri Neck Sunset`,
+      `Day 2 (26 Dec): Lokhandi Snow Point + Deoban Forest`,
+      `Day 3 (27 Dec): Tiger Falls → Return to Delhi by 28 Dec 3:50 AM`,
+      `Budget Estimate: ${formatINR(latestCkBudget.perPerson)}/person (${formatINR(latestCkBudget.total)} total for 6)`,
+      `Google Maps: ${CHAKRATA.googleMapsUrl}`
+    ].join("\n");
+  }
+
+  // ==================== INIT ====================
+  document.addEventListener("DOMContentLoaded", () => {
+    // Header Destination Switcher
+    document.querySelectorAll(".dest-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchDestination(btn.getAttribute("data-dest")));
+    });
+
+    // Kashmir setup
+    renderTabs();
+    renderKashmirStage();
+    ["calc-travellers", "calc-days", "calc-car-rate", "calc-train-fare", "calc-hotel", "calc-food", "calc-activities"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
-        el.addEventListener("input", updateBudget);
-        el.addEventListener("change", updateBudget);
+        el.addEventListener("input", updateKashmirBudget);
+        el.addEventListener("change", updateKashmirBudget);
       }
     });
-
-    updateBudget();
+    updateKashmirBudget();
 
     document.getElementById("btn-copy-summary")?.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(buildShareText());
-        showToast("Plan summary copied!");
-      } catch (e) {
-        showToast("Copy failed — use WhatsApp button.");
-      }
+      try { await navigator.clipboard.writeText(buildKashmirShareText()); showToast("Kashmir plan copied!"); }
+      catch (e) { showToast("Use WhatsApp share button."); }
+    });
+    document.getElementById("btn-whatsapp-share")?.addEventListener("click", () => {
+      window.open("https://wa.me/?text=" + encodeURIComponent(buildKashmirShareText()), "_blank", "noopener,noreferrer");
     });
 
-    document.getElementById("btn-whatsapp-share")?.addEventListener("click", () => {
-      window.open("https://wa.me/?text=" + encodeURIComponent(buildShareText()), "_blank", "noopener,noreferrer");
+    // Chakrata budget & share setup
+    ["ck-onward", "ck-return", "ck-hotel", "ck-food", "ck-local", "ck-entry", "ck-misc", "ck-emergency"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateChakrataBudget);
+        el.addEventListener("change", updateChakrataBudget);
+      }
     });
+    updateChakrataBudget();
+
+    document.getElementById("btn-ck-copy")?.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(buildChakrataShareText()); showToast("Chakrata plan copied!"); }
+      catch (e) { showToast("Use WhatsApp share button."); }
+    });
+    document.getElementById("btn-ck-whatsapp")?.addEventListener("click", () => {
+      window.open("https://wa.me/?text=" + encodeURIComponent(buildChakrataShareText()), "_blank", "noopener,noreferrer");
+    });
+
+    // Support direct URL hash #chakrata
+    if (window.location.hash === "#chakrata") {
+      switchDestination("chakrata");
+    }
   });
 })();

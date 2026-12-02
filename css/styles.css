@@ -137,6 +137,159 @@ button, input { font-family: inherit; }
 
 .nav-btn:hover { background: var(--teal); }
 
+/* ==================== HEADER DESTINATION SWITCHER ==================== */
+.dest-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+}
+
+.dest-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: var(--pill);
+  cursor: pointer;
+  transition: all var(--ease);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dest-btn:hover { color: var(--ink); }
+
+.dest-btn.active {
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+}
+
+.dest-panel { display: none; }
+.dest-panel.active { display: block; animation: fadeInPanel 0.25s ease; }
+
+@keyframes fadeInPanel {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Chakrata Sightseeing & Cards */
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.place-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.place-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.place-card-body {
+  padding: 15px 16px 18px;
+  flex: 1;
+}
+
+.place-card-body h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin: 6px 0 6px;
+}
+
+.place-card-body p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.weather-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.weather-card h3 {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.weather-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.rec-verdict-box {
+  margin-top: 24px;
+  background: linear-gradient(135deg, #0b172a 0%, #13314c 100%);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.rec-verdict-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  margin: 4px 0 6px;
+}
+
+.rec-verdict-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  max-width: 700px;
+}
+
+#chakrata-map {
+  width: 100%;
+  height: 310px;
+  z-index: 1;
+}
+
+@media (max-width: 1024px) {
+  .places-grid { grid-template-columns: repeat(2, 1fr); }
+  .weather-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 680px) {
+  .places-grid, .weather-grid { grid-template-columns: 1fr; }
+  .brand-sub { display: none; }
+  .dest-btn { padding: 6px 11px; font-size: 0.78rem; }
+}
+
 /* ==================== HERO ==================== */
 .hero {
   position: relative;
